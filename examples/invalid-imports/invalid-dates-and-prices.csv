@@ -1,0 +1,2 @@
+order_id,order_date,order_status,order_item_id,sku,product_name,quantity,unit_price,currency,order_total,shipping_deadline
+BAD-1,01/02/2026,new,1,SKU-001,Example,1,oops,TRY,10,

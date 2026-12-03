@@ -1,0 +1,13 @@
+order_id,order_date,order_status,order_item_id,sku,product_name,quantity,unit_price,currency,order_total,shipping_deadline
+LENS-DEMO-01,2026-11-27,new,01-A,NB-A5,A5 çizgili defter,2,75.50,TRY,151.00,
+LENS-DEMO-02,2026-11-28,confirmed,02-A,MUG-B,Mavi seramik kupa,1,210.00,TRY,269.00,2026-12-05
+LENS-DEMO-02,2026-11-28,confirmed,02-B,COAST,Keçe bardak altlığı,2,29.50,TRY,269.00,2026-12-05
+LENS-DEMO-03,2026-11-29,preparing,03-A,PEN-G,Yeşil tükenmez kalem,3,35.00,TRY,105.00,2026-12-02
+LENS-DEMO-04,2026-11-30,ready to ship,04-A,TOTE,Pamuklu bez çanta,1,185.00,TRY,185.00,2026-12-04
+LENS-DEMO-05,2026-11-30,shipped,05-A,TEA,Çay süzgeci,2,90.00,TRY,180.00,
+LENS-DEMO-06,2026-12-01,delivered,06-A,TOWEL,Keten mutfak havlusu,1,145.00,TRY,145.00,
+LENS-DEMO-07,2026-12-01,cancelled,07-A,CLIP,Metal dosya klipsi,4,12.50,TRY,50.00,
+LENS-DEMO-08,2026-12-02,return requested,08-A,BOTTLE,Çelik su şişesi,1,320.00,TRY,320.00,
+LENS-DEMO-09,2026-12-02,returned,09-A,TRAY,Ahşap servis tepsisi,1,285.00,TRY,285.00,
+LENS-DEMO-10,2026-12-03,awaiting seller review,10-A,NB-A5,A5 çizgili defter,1,75.50,TRY,110.50,
+LENS-DEMO-10,2026-12-03,awaiting seller review,10-B,PEN-G,Yeşil tükenmez kalem,1,35.00,TRY,110.50,

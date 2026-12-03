@@ -1,0 +1,1462 @@
+[
+  {
+    "en": "Start here",
+    "tr": "Başlangıç",
+    "scenarios": [
+      {
+        "id": 1,
+        "start": "LAB-CHAIN",
+        "en": {
+          "title": "From reservation to partial restock",
+          "action": "Reserve five units. Advance to Shipped, record a return for two, then receive, inspect and approve restocking in Returns.",
+          "check": "LAB-01 goes from 20 on hand to 15 after shipment and 17 after restocking."
+        },
+        "tr": {
+          "title": "Stok ayırmadan kısmi iadeye",
+          "action": "Beş birim ayırın ve siparişi kargoya verin. İki birimlik iade açın. İadeler sayfasında teslim alıp inceleyin ve stoğa eklemeyi onaylayın.",
+          "check": "LAB-01 eldeki miktarı gönderimden sonra 20’den 15’e düşer, iadeyle 17’ye çıkar."
+        }
+      },
+      {
+        "id": 2,
+        "start": "LAB-CANCEL",
+        "en": {
+          "title": "Release a reservation",
+          "action": "Note the balance for LAB-02. Cancel LAB-CANCEL and confirm. Reopen Inventory.",
+          "check": "Reserved falls by three, available rises by three and on hand stays at 120."
+        },
+        "tr": {
+          "title": "Ayrılan stoğu serbest bırakma",
+          "action": "LAB-02 bakiyesini not edin. LAB-CANCEL siparişini iptal edip onaylayın. Stok sayfasını yeniden açın.",
+          "check": "Ayrılan miktar üç azalır, kullanılabilir miktar üç artar ve eldeki stok 120 kalır."
+        }
+      },
+      {
+        "id": 3,
+        "start": "LAB-PICK",
+        "en": {
+          "title": "Prepare a two-line parcel",
+          "action": "Open Fulfillment, expand Picking and packing and select LAB-PICK. Compare the picking and packing lists.",
+          "check": "The picking list shows two SKUs. The packing list assigns both to LAB-PICK."
+        },
+        "tr": {
+          "title": "İki kalemli paket hazırlama",
+          "action": "Sipariş hazırlama sayfasında Toplama ve paketleme bölümünü açıp LAB-PICK’i seçin. İki listeyi karşılaştırın.",
+          "check": "Toplama listesinde iki stok kodu vardır. Paketleme listesinde ikisi de LAB-PICK siparişindedir."
+        }
+      },
+      {
+        "id": 4,
+        "start": "LAB-SHORT",
+        "en": {
+          "title": "Diagnose a shortage",
+          "action": "Try to reserve LAB-SHORT. Read the warning and find LAB-05 in Inventory.",
+          "check": "The order requires seven units, only two are available, and the failed attempt reserves zero."
+        },
+        "tr": {
+          "title": "Stok açığını bulma",
+          "action": "LAB-SHORT için stok ayırmayı deneyin. Uyarıyı okuyup Stok sayfasında LAB-05’i bulun.",
+          "check": "Sipariş yedi birim gerektirir. Kullanılabilir miktar ikidir ve başarısız işlem stok ayırmaz."
+        }
+      },
+      {
+        "id": 5,
+        "start": "LAB-MISSING",
+        "en": {
+          "title": "Register a missing SKU",
+          "action": "Try to reserve LAB-MISSING. In Inventory add LAB-UNLISTED with one unit, then reopen the order and reserve again.",
+          "check": "The first attempt names the missing SKU. The new card then shows one reserved and zero available."
+        },
+        "tr": {
+          "title": "Eksik stok kartını oluşturma",
+          "action": "LAB-MISSING için stok ayırmayı deneyin. Stok sayfasında LAB-UNLISTED koduna bir birim ekleyin. Siparişi yeniden açıp stok ayırın.",
+          "check": "İlk uyarı eksik kodu belirtir. Yeni kartta bir birim ayrılmıştır ve kullanılabilir miktar sıfırdır."
+        }
+      },
+      {
+        "id": 6,
+        "start": "LAB-TRACK",
+        "en": {
+          "title": "Complete a tracking record",
+          "action": "Enter Demo carrier as provider and TEST-TRACK-1 as tracking number. Leave the field and reopen the order.",
+          "check": "Both values are saved on the shipped order."
+        },
+        "tr": {
+          "title": "Kargo takip kaydını tamamlama",
+          "action": "Kargo firmasına Demo carrier, takip numarasına TEST-TRACK-1 yazın. Alandan çıkıp siparişi yeniden açın.",
+          "check": "Kargoya verilen siparişte iki değer de kayıtlıdır."
+        }
+      },
+      {
+        "id": 7,
+        "start": "LAB-RETURN",
+        "en": {
+          "title": "Request a partial return",
+          "action": "On the delivered order, enter a return quantity of one and reason Fit. Record the return and open Returns.",
+          "check": "The new row identifies LAB-RETURN, LAB-07, one unit and the reason Fit."
+        },
+        "tr": {
+          "title": "Kısmi iade talebi açma",
+          "action": "Teslim edilmiş siparişte iade adedine bir, nedene Fit yazın. İadeyi kaydedip İadeler sayfasını açın.",
+          "check": "Yeni satırda LAB-RETURN, LAB-07, bir birim ve Fit nedeni görünür."
+        }
+      },
+      {
+        "id": 8,
+        "start": "LAB-INSPECT",
+        "en": {
+          "title": "Approve an inspected unit",
+          "action": "In Returns find LAB-INSPECT. Choose Restocked and confirm that the unit can be resold.",
+          "check": "LAB-08 gains one on-hand unit and one return-restock movement."
+        },
+        "tr": {
+          "title": "İncelenen birimi onaylama",
+          "action": "İadeler sayfasında LAB-INSPECT’i bulun. Stoğa eklendi durumunu seçip yeniden satışa uygunluğu onaylayın.",
+          "check": "LAB-08 için eldeki miktar bir artar ve iadeden stoğa ekleme hareketi oluşur."
+        }
+      },
+      {
+        "id": 9,
+        "start": "LAB-OVERDUE",
+        "en": {
+          "title": "Triage an overdue shipment",
+          "action": "Read the shipping deadline. Close the drawer and follow the overdue alert on Overview.",
+          "check": "LAB-OVERDUE appears in the overdue list with a deadline before today."
+        },
+        "tr": {
+          "title": "Geciken gönderiyi inceleme",
+          "action": "Son gönderim tarihini okuyun. Ayrıntıyı kapatıp Genel bakış sayfasındaki gecikme uyarısını açın.",
+          "check": "LAB-OVERDUE, bugünden önceki son gönderim tarihiyle gecikenler listesinde görünür."
+        }
+      },
+      {
+        "id": 10,
+        "start": "LAB-UNKNOWN",
+        "en": {
+          "title": "Investigate an unfamiliar source status",
+          "action": "Read Source status in the drawer. Close it and follow the unknown-status alert on Overview.",
+          "check": "The original text is Review pending. The filtered list includes LAB-UNKNOWN."
+        },
+        "tr": {
+          "title": "Tanımsız kaynak durumunu inceleme",
+          "action": "Ayrıntıda kaynak durumunu okuyun. Pencereyi kapatıp Genel bakış sayfasındaki bilinmeyen durum uyarısını açın.",
+          "check": "Kaynak metni Review pending olarak görünür. Süzülen listede LAB-UNKNOWN bulunur."
+        }
+      }
+    ]
+  },
+  {
+    "en": "Finding orders",
+    "tr": "Sipariş bulma",
+    "scenarios": [
+      {
+        "id": 11,
+        "start": "Orders",
+        "en": {
+          "title": "Find an exact order reference",
+          "action": "Enter SAMPLE-086 in Search. Open the result and check the reference at the top.",
+          "check": "There is one matching order and its drawer reads SAMPLE-086."
+        },
+        "tr": {
+          "title": "Tam sipariş numarasını bulma",
+          "action": "Aramaya SAMPLE-086 yazın. Sonucu açıp üstteki numarayı kontrol edin.",
+          "check": "Tek eşleşme vardır ve ayrıntı başlığında SAMPLE-086 yazar."
+        }
+      },
+      {
+        "id": 12,
+        "start": "Orders",
+        "en": {
+          "title": "Distinguish a prefix from an exact match",
+          "action": "Search for LAB-CANCEL. Compare both order references and their statuses.",
+          "check": "LAB-CANCEL is confirmed and LAB-CANCELLED is cancelled."
+        },
+        "tr": {
+          "title": "Ortak numara başlangıcını ayırt etme",
+          "action": "LAB-CANCEL araması yapın. İki sonucun numaralarını ve durumlarını karşılaştırın.",
+          "check": "LAB-CANCEL onaylıdır, LAB-CANCELLED ise iptal edilmiştir."
+        }
+      },
+      {
+        "id": 13,
+        "start": "Orders",
+        "en": {
+          "title": "Trace an order from a stock code",
+          "action": "Search for LAB-01. Open its result and check the SKU and quantity under Items.",
+          "check": "LAB-CHAIN contains five LAB-01 units."
+        },
+        "tr": {
+          "title": "Stok kodundan siparişi bulma",
+          "action": "LAB-01 araması yapın. Sonucu açıp ürünler bölümündeki stok koduna ve adede bakın.",
+          "check": "LAB-CHAIN siparişinde beş adet LAB-01 vardır."
+        }
+      },
+      {
+        "id": 14,
+        "start": "Orders",
+        "en": {
+          "title": "Intersect marketplace and status filters",
+          "action": "Select Trendyol and Confirmed. Read the badges in the resulting rows.",
+          "check": "LAB-CHAIN, LAB-CANCEL and LAB-PICK all qualify. Every displayed row satisfies both filters."
+        },
+        "tr": {
+          "title": "Pazaryeri ve durumu birlikte süzme",
+          "action": "Trendyol ve Onaylandı filtrelerini seçin. Sonuçlardaki etiketleri okuyun.",
+          "check": "LAB-CHAIN, LAB-CANCEL ve LAB-PICK sonuçlardadır. Her satır iki koşulu da karşılar."
+        }
+      },
+      {
+        "id": 15,
+        "start": "Orders",
+        "en": {
+          "title": "Compare local stage with marketplace status",
+          "action": "Set Status to Confirmed and Fulfillment to Shipped. Open SAMPLE-003.",
+          "check": "The marketplace status is still confirmed while the local stage is shipped."
+        },
+        "tr": {
+          "title": "Yerel aşama ile pazaryeri durumunu karşılaştırma",
+          "action": "Durumu Onaylandı, hazırlık aşamasını Kargoya verildi seçin. SAMPLE-003’ü açın.",
+          "check": "Pazaryeri durumu onaylıdır, yerel aşama ise kargoya verildi olarak görünür."
+        }
+      },
+      {
+        "id": 16,
+        "start": "Orders",
+        "en": {
+          "title": "Find orders placed on one day",
+          "action": "Look up the order date on LAB-PICK. Use that date for both From date and Through date.",
+          "check": "LAB-PICK is included, and each displayed order has that date."
+        },
+        "tr": {
+          "title": "Tek bir günün siparişlerini bulma",
+          "action": "LAB-PICK’in sipariş tarihine bakın. Başlangıç ve bitiş tarihini aynı güne ayarlayın.",
+          "check": "LAB-PICK listede yer alır ve görünen tüm siparişler aynı tarihlidir."
+        }
+      },
+      {
+        "id": 17,
+        "start": "Orders",
+        "en": {
+          "title": "Work from the oldest order",
+          "action": "Choose Oldest first and note the first date. Switch to Newest first and compare the first date.",
+          "check": "The oldest date precedes the newest by several weeks in the starter data."
+        },
+        "tr": {
+          "title": "En eski siparişten başlama",
+          "action": "Önce en eski sıralamasını seçip ilk tarihi not edin. Önce en yeni sıralamasına geçip ilk tarihle karşılaştırın.",
+          "check": "Başlangıç verilerinde en eski ve en yeni tarih arasında birkaç hafta vardır."
+        }
+      },
+      {
+        "id": 18,
+        "start": "Orders",
+        "en": {
+          "title": "Compare order values in one currency",
+          "action": "Filter to Trendyol and sort by Highest order value. Compare the first three totals.",
+          "check": "All three are TRY amounts in descending or equal order."
+        },
+        "tr": {
+          "title": "Tek para biriminde sipariş tutarlarını karşılaştırma",
+          "action": "Trendyol filtresini ve En yüksek sipariş tutarı sıralamasını seçin. İlk üç tutarı karşılaştırın.",
+          "check": "Üç tutar da TRY cinsindedir ve büyükten küçüğe sıralıdır. Eşit tutarlar olabilir."
+        }
+      },
+      {
+        "id": 19,
+        "start": "Orders",
+        "en": {
+          "title": "Reach the last page",
+          "action": "With filters clear, use Next three times. Check the page indicator and Next button.",
+          "check": "The starter dataset ends on page 4 of 4, and Next is disabled."
+        },
+        "tr": {
+          "title": "Son sayfaya ulaşma",
+          "action": "Filtreler temizken üç kez Sonraki’yi seçin. Sayfa göstergesine ve Sonraki düğmesine bakın.",
+          "check": "Başlangıç verileri 4. sayfada biter. Sonraki düğmesi devre dışıdır."
+        }
+      },
+      {
+        "id": 20,
+        "start": "Orders",
+        "en": {
+          "title": "Recover from empty search results",
+          "action": "Search for DEMO-NO-MATCH. Read the empty state and select Clear filters.",
+          "check": "The table returns to page one and reports 100 orders."
+        },
+        "tr": {
+          "title": "Sonuçsuz aramadan geri dönme",
+          "action": "DEMO-NO-MATCH araması yapın. Boş sonuç mesajını okuyup Filtreleri temizle’yi seçin.",
+          "check": "Tablo ilk sayfaya döner ve 100 sipariş gösterir."
+        }
+      }
+    ]
+  },
+  {
+    "en": "Order details",
+    "tr": "Sipariş ayrıntıları",
+    "scenarios": [
+      {
+        "id": 21,
+        "start": "LAB-CHAIN",
+        "en": {
+          "title": "Reconcile a single-line total",
+          "action": "Multiply the unit price under Items by five and compare with Total.",
+          "check": "Five units at TRY 10.50 give TRY 52.50."
+        },
+        "tr": {
+          "title": "Tek kalemin tutarını doğrulama",
+          "action": "Ürünler bölümündeki birim fiyatı beşle çarpıp toplamla karşılaştırın.",
+          "check": "5 × 10,50 TRY toplam 52,50 TRY eder."
+        }
+      },
+      {
+        "id": 22,
+        "start": "LAB-PICK",
+        "en": {
+          "title": "Reconcile a multiline total",
+          "action": "Multiply each line’s quantity by its unit price and add the results.",
+          "check": "Two LAB-03 and one LAB-17 add up to TRY 41.50."
+        },
+        "tr": {
+          "title": "Birden fazla kalemin toplamını doğrulama",
+          "action": "Her kalemin adedini birim fiyatıyla çarpıp sonuçları toplayın.",
+          "check": "İki LAB-03 ile bir LAB-17 toplam 41,50 TRY eder."
+        }
+      },
+      {
+        "id": 23,
+        "start": "LAB-UNKNOWN",
+        "en": {
+          "title": "Add an internal review note",
+          "action": "Enter Review with supplier in Internal notes. Click the order heading to save, then close and reopen.",
+          "check": "The note is saved alongside the original source text Review pending."
+        },
+        "tr": {
+          "title": "İnceleme notu ekleme",
+          "action": "İç notlara Review with supplier yazın. Kaydetmek için başlığa tıklayın, ardından kapatıp yeniden açın.",
+          "check": "Not kaydedilir ve kaynaktaki Review pending metni korunur."
+        }
+      },
+      {
+        "id": 24,
+        "start": "LAB-OVERDUE",
+        "en": {
+          "title": "Reschedule a shipping deadline",
+          "action": "Set the deadline to tomorrow, leave the field and follow the overdue alert if it is still present.",
+          "check": "LAB-OVERDUE drops out of the overdue results."
+        },
+        "tr": {
+          "title": "Son gönderim tarihini değiştirme",
+          "action": "Son gönderim tarihini yarına alın ve alandan çıkın. Hâlâ görünüyorsa gecikme uyarısını açın.",
+          "check": "LAB-OVERDUE geciken siparişler arasından çıkar."
+        }
+      },
+      {
+        "id": 25,
+        "start": "LAB-TRACK",
+        "en": {
+          "title": "Correct a carrier without changing tracking",
+          "action": "Save TRACK-22 in Tracking number. Change Provider to Local Express and leave the field.",
+          "check": "Reopening the drawer shows Local Express and TRACK-22 together."
+        },
+        "tr": {
+          "title": "Takip numarasını koruyarak firmayı düzeltme",
+          "action": "Takip numarasına TRACK-22 yazıp kaydedin. Firmayı Local Express olarak değiştirip alandan çıkın.",
+          "check": "Ayrıntıyı yeniden açtığınızda Local Express ve TRACK-22 birlikte görünür."
+        }
+      },
+      {
+        "id": 26,
+        "start": "LAB-IMPORT",
+        "en": {
+          "title": "Identify a store before importing",
+          "action": "Read the marketplace, store and order reference. Use these values to locate the same record in the sample CSV.",
+          "check": "LAB-IMPORT belongs to Trendyol and store Practice. Its reference already exists before import."
+        },
+        "tr": {
+          "title": "Aktarımdan önce mağazayı belirleme",
+          "action": "Pazaryeri, mağaza ve sipariş numarasına bakın. Örnek CSV’de aynı numarayı bulun ve aktarımda bu mağazayı seçin.",
+          "check": "LAB-IMPORT, Trendyol’daki Practice mağazasına aittir ve numarası aktarımdan önce kayıtlıdır."
+        }
+      },
+      {
+        "id": 27,
+        "start": "LAB-CANCELLED",
+        "en": {
+          "title": "Inspect a cancelled order’s actions",
+          "action": "Open Order actions on LAB-CANCELLED. Compare the available controls with LAB-CHAIN.",
+          "check": "LAB-CHAIN offers reservation. The cancelled order has no reserve or advance button."
+        },
+        "tr": {
+          "title": "İptal edilen siparişin işlemlerini inceleme",
+          "action": "LAB-CANCELLED üzerindeki sipariş işlemlerini LAB-CHAIN ile karşılaştırın.",
+          "check": "LAB-CHAIN için stok ayrılabilir. İptal edilen siparişte ayırma ve ilerletme düğmeleri yoktur."
+        }
+      },
+      {
+        "id": 28,
+        "start": "LAB-RETURN",
+        "en": {
+          "title": "Identify a returnable line",
+          "action": "Check the delivered order’s item selector and quantity limit in the return form.",
+          "check": "The form identifies LAB-07 and the order contains four sold units."
+        },
+        "tr": {
+          "title": "İade edilebilir kalemi bulma",
+          "action": "Teslim edilmiş siparişin iade formunda ürün seçimine ve adet sınırına bakın.",
+          "check": "Form LAB-07’yi gösterir. Siparişte bu üründen dört adet satılmıştır."
+        }
+      },
+      {
+        "id": 29,
+        "start": "SAMPLE-004",
+        "en": {
+          "title": "Read a locally completed order",
+          "action": "Compare the marketplace badge, Source status and Fulfillment in the drawer.",
+          "check": "Source status reads confirmed while fulfillment reads Completed."
+        },
+        "tr": {
+          "title": "Yerelde tamamlanan siparişi okuma",
+          "action": "Pazaryeri durum etiketi, kaynak durumu ve hazırlık aşamasını karşılaştırın.",
+          "check": "Kaynak durumu confirmed, hazırlık aşaması Tamamlandı olarak görünür."
+        }
+      },
+      {
+        "id": 30,
+        "start": "LAB-MISSING",
+        "en": {
+          "title": "Clear a saved note",
+          "action": "Save a short note, reopen, remove its text and click outside the field. Reopen once more.",
+          "check": "Internal notes is empty and the item still shows LAB-UNLISTED."
+        },
+        "tr": {
+          "title": "Kayıtlı notu temizleme",
+          "action": "Kısa bir not kaydedip ayrıntıyı yeniden açın. Notu silip alanın dışına tıklayın. Tekrar açın.",
+          "check": "İç not alanı boştur. Ürünün stok kodu hâlâ LAB-UNLISTED olarak görünür."
+        }
+      }
+    ]
+  },
+  {
+    "en": "Fulfillment and packing",
+    "tr": "Hazırlama ve paketleme",
+    "scenarios": [
+      {
+        "id": 31,
+        "start": "Fulfillment",
+        "en": {
+          "title": "Move an order into preparation",
+          "action": "Find LAB-CHAIN in New and use its Move to Preparing button.",
+          "check": "The same order appears in Preparing and disappears from New."
+        },
+        "tr": {
+          "title": "Siparişi hazırlamaya alma",
+          "action": "Yeni sütununda LAB-CHAIN’i bulun ve hazırlama aşamasına taşıyın.",
+          "check": "Sipariş Hazırlanıyor sütununa geçer ve Yeni sütunundan çıkar."
+        }
+      },
+      {
+        "id": 32,
+        "start": "Fulfillment",
+        "en": {
+          "title": "Hand a prepared order to dispatch",
+          "action": "Find LAB-CANCEL in Preparing and advance it once. Locate its card in Ready to ship.",
+          "check": "The card moves to Ready to ship. LAB-02 still has three reserved units."
+        },
+        "tr": {
+          "title": "Hazırlanan siparişi gönderime aktarma",
+          "action": "Hazırlanıyor sütunundaki LAB-CANCEL’i bir aşama ilerletin. Kartını Gönderime hazır sütununda bulun.",
+          "check": "Kart Gönderime hazır sütununa geçer. LAB-02 için üç birim ayrılmış kalır."
+        }
+      },
+      {
+        "id": 33,
+        "start": "LAB-PICK",
+        "en": {
+          "title": "Ship two SKUs together",
+          "action": "Record the balances of LAB-03 and LAB-17. Move LAB-PICK to Shipped and compare the balances.",
+          "check": "On hand falls by two for LAB-03 and by one for LAB-17."
+        },
+        "tr": {
+          "title": "İki stok kodunu birlikte gönderme",
+          "action": "LAB-03 ve LAB-17 bakiyelerini not edin. LAB-PICK’i kargoya verip bakiyeleri karşılaştırın.",
+          "check": "Eldeki miktar LAB-03 için iki, LAB-17 için bir azalır."
+        }
+      },
+      {
+        "id": 34,
+        "start": "SAMPLE-003",
+        "en": {
+          "title": "Close the local fulfillment cycle",
+          "action": "Advance this locally shipped order to Completed. Reopen it and inspect its stage.",
+          "check": "The final stage is Completed and there is no next-stage action."
+        },
+        "tr": {
+          "title": "Yerel hazırlık sürecini tamamlama",
+          "action": "Yerelde kargoya verilen siparişi Tamamlandı aşamasına taşıyın. Yeniden açıp aşamayı kontrol edin.",
+          "check": "Son aşama Tamamlandı olur ve sonraki aşamaya geçiş işlemi görünmez."
+        }
+      },
+      {
+        "id": 35,
+        "start": "Fulfillment",
+        "en": {
+          "title": "Pick a combined SKU quantity",
+          "action": "Select SAMPLE-001 and SAMPLE-013 under Picking and packing. Find LAB-14 on the picking list.",
+          "check": "Both orders need two LAB-14 units. The picking line totals four."
+        },
+        "tr": {
+          "title": "Ortak ürünün toplam toplama adedini bulma",
+          "action": "Toplama ve paketleme bölümünde SAMPLE-001 ve SAMPLE-013’ü seçin. Toplama listesinde LAB-14’ü bulun.",
+          "check": "İki siparişin de ikişer LAB-14 birimine ihtiyacı vardır. Toplama satırındaki adet dörttür."
+        }
+      },
+      {
+        "id": 36,
+        "start": "Fulfillment",
+        "en": {
+          "title": "Keep two parcels separate",
+          "action": "Select LAB-CANCEL and LAB-PICK. Read the order headings and items on the packing list.",
+          "check": "LAB-CANCEL has LAB-02. LAB-PICK has LAB-03 and LAB-17 under its own heading."
+        },
+        "tr": {
+          "title": "İki paketin içeriğini ayrı izleme",
+          "action": "LAB-CANCEL ve LAB-PICK’i seçin. Paketleme listesindeki sipariş başlıklarını ve ürünleri okuyun.",
+          "check": "LAB-CANCEL altında LAB-02, LAB-PICK altında LAB-03 ve LAB-17 yer alır."
+        }
+      },
+      {
+        "id": 37,
+        "start": "Fulfillment",
+        "en": {
+          "title": "Check off part of a pick",
+          "action": "Select LAB-PICK and tick only the LAB-03 picking row. Inspect the other row.",
+          "check": "LAB-03 is checked while LAB-17 remains unchecked."
+        },
+        "tr": {
+          "title": "Toplamanın bir bölümünü işaretleme",
+          "action": "LAB-PICK’i seçin ve yalnızca LAB-03 toplama satırını işaretleyin. Diğer satıra bakın.",
+          "check": "LAB-03 işaretlidir, LAB-17 işaretsiz kalır."
+        }
+      },
+      {
+        "id": 38,
+        "start": "Fulfillment",
+        "en": {
+          "title": "Remove an order from a picking run",
+          "action": "Select LAB-CANCEL and LAB-CHAIN, then deselect LAB-CANCEL.",
+          "check": "Only LAB-CHAIN remains on the packing list. The picking list now has five LAB-01 units."
+        },
+        "tr": {
+          "title": "Siparişi toplama listesinden çıkarma",
+          "action": "LAB-CANCEL ve LAB-CHAIN’i seçtikten sonra LAB-CANCEL seçimini kaldırın.",
+          "check": "Paketleme listesinde yalnız LAB-CHAIN kalır. Toplama listesinde beş LAB-01 görünür."
+        }
+      },
+      {
+        "id": 39,
+        "start": "Fulfillment",
+        "en": {
+          "title": "Preview the warehouse printout",
+          "action": "Select LAB-PICK and choose Print lists. Examine print preview, then cancel printing.",
+          "check": "The preview contains the picking and packing sheets with the two product lines."
+        },
+        "tr": {
+          "title": "Depo çıktısını önizleme",
+          "action": "LAB-PICK’i seçip Listeleri yazdır’a basın. Önizlemeyi inceleyip yazdırmayı iptal edin.",
+          "check": "Önizlemede iki ürün kalemiyle toplama ve paketleme listeleri yer alır."
+        }
+      },
+      {
+        "id": 40,
+        "start": "Fulfillment",
+        "en": {
+          "title": "Check packing eligibility",
+          "action": "Open the preparation selector. Look for LAB-PICK, LAB-TRACK and LAB-CANCELLED.",
+          "check": "LAB-PICK is selectable. The shipped and cancelled orders are excluded."
+        },
+        "tr": {
+          "title": "Paketlemeye uygun siparişleri denetleme",
+          "action": "Hazırlanacak siparişlerin seçimini açın. LAB-PICK, LAB-TRACK ve LAB-CANCELLED numaralarını arayın.",
+          "check": "LAB-PICK seçilebilir. Kargoya verilmiş ve iptal edilmiş siparişler seçime alınmaz."
+        }
+      }
+    ]
+  },
+  {
+    "en": "Inventory and movements",
+    "tr": "Stok ve hareketler",
+    "scenarios": [
+      {
+        "id": 41,
+        "start": "Inventory",
+        "en": {
+          "title": "Open a new stock card",
+          "action": "Add SKU GUIDE-CARD, name Sample box, with an opening quantity of eight.",
+          "check": "The new row shows eight on hand, zero reserved and eight available."
+        },
+        "tr": {
+          "title": "Yeni stok kartı açma",
+          "action": "GUIDE-CARD kodu, Sample box adı ve sekiz birim açılış miktarıyla stok kartı ekleyin.",
+          "check": "Yeni satırda elde sekiz, ayrılan sıfır ve kullanılabilir sekiz görünür."
+        }
+      },
+      {
+        "id": 42,
+        "start": "Inventory",
+        "en": {
+          "title": "Prevent a duplicate stock card",
+          "action": "Try adding an inventory card with the existing SKU LAB-01 and quantity one.",
+          "check": "The duplicate is rejected. The existing card still has 20 on hand."
+        },
+        "tr": {
+          "title": "Yinelenen stok kartını önleme",
+          "action": "Mevcut LAB-01 koduyla bir birimlik yeni kart eklemeyi deneyin.",
+          "check": "Yinelenen kod reddedilir. Mevcut kartta eldeki miktar 20 kalır."
+        }
+      },
+      {
+        "id": 43,
+        "start": "Inventory",
+        "en": {
+          "title": "Receive extra practice stock",
+          "action": "Use Adjust on LAB-05 and enter 5. Compare the available amount with its minimum.",
+          "check": "Available stock rises from two to seven, above the minimum of four."
+        },
+        "tr": {
+          "title": "Deneme stoğuna giriş yapma",
+          "action": "LAB-05 için düzeltme işlemini seçip 5 girin. Kullanılabilir miktarı alt sınırla karşılaştırın.",
+          "check": "Kullanılabilir stok ikiden yediye çıkar ve dört birimlik alt sınırı aşar."
+        }
+      },
+      {
+        "id": 44,
+        "start": "Inventory",
+        "en": {
+          "title": "Record a counted loss",
+          "action": "Use Adjust on LAB-01 and enter -2. Look up LAB-01 in Stock movements.",
+          "check": "On hand becomes 18 and the manual adjustment has quantity -2."
+        },
+        "tr": {
+          "title": "Sayım eksiğini kaydetme",
+          "action": "LAB-01 düzeltmesine -2 girin. Stok hareketlerinde LAB-01’i arayın.",
+          "check": "Eldeki miktar 18 olur ve stok düzeltme hareketinde -2 görünür."
+        }
+      },
+      {
+        "id": 45,
+        "start": "Inventory",
+        "en": {
+          "title": "Protect reserved units during a count",
+          "action": "LAB-02 has three reserved units. Try an adjustment of -118 against its 120 on hand.",
+          "check": "The adjustment is rejected. The row stays at 120 on hand and three reserved."
+        },
+        "tr": {
+          "title": "Sayım sırasında ayrılan stoğu koruma",
+          "action": "LAB-02 için üç birim ayrılmıştır. Eldeki 120 birime karşı -118 düzeltmesi deneyin.",
+          "check": "Düzeltme reddedilir. Kartta elde 120, ayrılan üç birim kalır."
+        }
+      },
+      {
+        "id": 46,
+        "start": "Overview",
+        "en": {
+          "title": "Investigate the low-stock alert",
+          "action": "Follow the low-stock alert on Overview and compare the available and minimum columns.",
+          "check": "LAB-05 has two available against a minimum of four."
+        },
+        "tr": {
+          "title": "Düşük stok uyarısını inceleme",
+          "action": "Genel bakıştaki düşük stok uyarısını açıp kullanılabilir stokla alt sınırı karşılaştırın.",
+          "check": "LAB-05 için kullanılabilir stok iki, alt sınır dörttür."
+        }
+      },
+      {
+        "id": 47,
+        "start": "Inventory",
+        "en": {
+          "title": "Trace an opening balance",
+          "action": "Expand Stock movements and search for LAB-01. Inspect the initial stock entry.",
+          "check": "The opening entry records 20 units for LAB-01."
+        },
+        "tr": {
+          "title": "Açılış bakiyesinin kaynağını bulma",
+          "action": "Stok hareketlerini açıp LAB-01’i arayın. Açılış stoğu satırını inceleyin.",
+          "check": "Açılış satırında LAB-01 için 20 birim kayıtlıdır."
+        }
+      },
+      {
+        "id": 48,
+        "start": "LAB-CHAIN",
+        "en": {
+          "title": "Retry a reservation safely",
+          "action": "Click Reserve stock twice, waiting for Saved each time. Inspect LAB-01 in Inventory.",
+          "check": "Five units are reserved in total, leaving 15 available."
+        },
+        "tr": {
+          "title": "Stok ayırma işlemini tekrarlama",
+          "action": "Her seferinde Kaydedildi mesajını bekleyerek iki kez Stok ayır’a basın. Stokta LAB-01’e bakın.",
+          "check": "Toplam beş birim ayrılır ve 15 birim kullanılabilir kalır."
+        }
+      },
+      {
+        "id": 49,
+        "start": "Inventory",
+        "en": {
+          "title": "Reconcile an earlier cancellation",
+          "action": "Filter Stock movements to LAB-11. Compare its reservation and reservation-release entries.",
+          "check": "The original reservation and its release both have quantity two. Reserved is zero."
+        },
+        "tr": {
+          "title": "Önceki iptalin stok hareketlerini eşleştirme",
+          "action": "Stok hareketlerini LAB-11 ile süzün. Ayırma ve serbest bırakma hareketlerini karşılaştırın.",
+          "check": "İlk ayırma ve serbest bırakma hareketinin adedi ikidir. Ayrılan bakiye sıfırdır."
+        }
+      },
+      {
+        "id": 50,
+        "start": "LAB-PICK",
+        "en": {
+          "title": "Trace a shipment in the ledger",
+          "action": "Ship LAB-PICK, then search LAB-03 in Stock movements. Read the shipment and release entries.",
+          "check": "Shipping records a two-unit shipment and a two-unit reservation release for LAB-03."
+        },
+        "tr": {
+          "title": "Gönderiyi stok hareketlerinden izleme",
+          "action": "LAB-PICK’i gönderin. Stok hareketlerinde LAB-03’ü arayıp gönderim ve serbest bırakma satırlarını okuyun.",
+          "check": "Gönderim sonucunda LAB-03 için iki birimlik gönderim ve iki birimlik serbest bırakma hareketi oluşur."
+        }
+      }
+    ]
+  },
+  {
+    "en": "Return decisions",
+    "tr": "İade kararları",
+    "scenarios": [
+      {
+        "id": 51,
+        "start": "LAB-RETURN",
+        "en": {
+          "title": "Track an expected return",
+          "action": "Record one unit. In Returns select Awaiting receipt for the new LAB-RETURN row.",
+          "check": "The return is awaiting receipt and LAB-07 on hand stays at 116."
+        },
+        "tr": {
+          "title": "Beklenen iadeyi izleme",
+          "action": "Bir birim iade kaydedin. İadeler sayfasında yeni LAB-RETURN satırını Teslim alınması bekleniyor durumuna alın.",
+          "check": "İade teslim alınmayı bekler ve LAB-07 eldeki miktarı 116 kalır."
+        }
+      },
+      {
+        "id": 52,
+        "start": "LAB-RETURN",
+        "en": {
+          "title": "Receive a parcel before inspection",
+          "action": "Record two units for reason Size. In Returns choose Received for that row, then inspect LAB-07 stock movements.",
+          "check": "Receipt updates the return status. No return-restock movement appears yet for LAB-07."
+        },
+        "tr": {
+          "title": "Paketi inceleme öncesinde teslim alma",
+          "action": "Size nedeniyle iki birim iade kaydedin. İlgili satırı Teslim alındı durumuna getirip LAB-07 hareketlerine bakın.",
+          "check": "İade durumu teslim alındı olur. LAB-07 için henüz iadeden stoğa ekleme hareketi oluşmaz."
+        }
+      },
+      {
+        "id": 53,
+        "start": "LAB-RETURN",
+        "en": {
+          "title": "Catch a skipped inspection",
+          "action": "Record one unit and mark it Received. Try Restocked immediately and confirm the prompt.",
+          "check": "The transition is rejected. The row remains Received."
+        },
+        "tr": {
+          "title": "Atlanan iade incelemesini yakalama",
+          "action": "Bir birim iade kaydedip Teslim alındı durumuna geçin. Hemen Stoğa eklendi’yi seçip onaylayın.",
+          "check": "Geçiş reddedilir ve satır Teslim alındı durumunda kalır."
+        }
+      },
+      {
+        "id": 54,
+        "start": "Returns",
+        "en": {
+          "title": "Reject a damaged unit",
+          "action": "Find the inspected LAB-INSPECT row. Choose Unsellable, then check LAB-08 in Inventory.",
+          "check": "The return is unsellable. On hand is still 117."
+        },
+        "tr": {
+          "title": "Hasarlı birimi satışa kapatma",
+          "action": "İncelenmiş LAB-INSPECT satırında yeniden satışa uygun değil durumunu seçin. Stokta LAB-08’e bakın.",
+          "check": "İade yeniden satışa uygun değildir. Eldeki miktar 117 kalır."
+        }
+      },
+      {
+        "id": 55,
+        "start": "Returns",
+        "en": {
+          "title": "Withdraw a resale approval",
+          "action": "Choose Restocked on LAB-INSPECT. Cancel the confirmation dialog and revisit Returns.",
+          "check": "The row still reads Inspected and the unit has not been added to stock."
+        },
+        "tr": {
+          "title": "Yeniden satış onayından vazgeçme",
+          "action": "LAB-INSPECT için Stoğa eklendi’yi seçin. Onay penceresini iptal edip İadeler’e tekrar girin.",
+          "check": "Satır hâlâ İncelendi durumundadır ve birim stoğa eklenmemiştir."
+        }
+      },
+      {
+        "id": 56,
+        "start": "Returns",
+        "en": {
+          "title": "Close an already restocked return",
+          "action": "Note LAB-09 on hand. In Returns change LAB-RESTOCK from Restocked to Closed. Recheck inventory.",
+          "check": "The return closes. LAB-09 remains at 119 units."
+        },
+        "tr": {
+          "title": "Stoğa eklenmiş iadeyi kapatma",
+          "action": "LAB-09 eldeki miktarını not edin. LAB-RESTOCK durumunu Stoğa eklendi’den Kapatıldı’ya alın ve stoğu kontrol edin.",
+          "check": "İade kapanır. LAB-09 eldeki miktarı 119 kalır."
+        }
+      },
+      {
+        "id": 57,
+        "start": "Returns",
+        "en": {
+          "title": "Prevent reopening a closed return",
+          "action": "Close LAB-RESTOCK. Try to change its status back to Received.",
+          "check": "An invalid-transition message appears and the row stays Closed."
+        },
+        "tr": {
+          "title": "Kapanan iadenin yeniden açılmasını denetleme",
+          "action": "LAB-RESTOCK iadesini kapatın. Durumunu tekrar Teslim alındı yapmayı deneyin.",
+          "check": "Geçersiz durum değişikliği mesajı çıkar. Satır Kapatıldı olarak kalır."
+        }
+      },
+      {
+        "id": 58,
+        "start": "LAB-RETURN",
+        "en": {
+          "title": "Enforce the cumulative return limit",
+          "action": "Record three of the four sold units. In the same drawer try to record two more.",
+          "check": "The second request exceeds the sold quantity. Returns contains only the three-unit request for this order."
+        },
+        "tr": {
+          "title": "Toplam iade sınırını denetleme",
+          "action": "Satılan dört birimin üçünü iade olarak kaydedin. Aynı ayrıntı penceresinde iki birim daha kaydetmeyi deneyin.",
+          "check": "İkinci talep satılan adedi aşar. Bu sipariş için yalnızca üç birimlik talep kayıtlıdır."
+        }
+      },
+      {
+        "id": 59,
+        "start": "LAB-RETURN",
+        "en": {
+          "title": "Split a return by reason",
+          "action": "Record one unit with reason Fit. Record another single unit with reason Colour. Open Returns.",
+          "check": "Two separate LAB-RETURN rows each carry one unit and their respective reasons."
+        },
+        "tr": {
+          "title": "İadeyi nedenine göre bölme",
+          "action": "Fit nedeniyle bir birim iade kaydedin. Colour nedeniyle bir birim daha kaydedip İadeler’i açın.",
+          "check": "LAB-RETURN için iki ayrı satır vardır. Her satırda bir birim ve kendi nedeni görünür."
+        }
+      },
+      {
+        "id": 60,
+        "start": "LAB-TRACK",
+        "en": {
+          "title": "Return an entire shipped line",
+          "action": "Read the shipped quantity for LAB-06. Record all three units as one return and check the new row.",
+          "check": "LAB-TRACK has one requested return for three units of LAB-06."
+        },
+        "tr": {
+          "title": "Gönderilen kalemin tamamını iade etme",
+          "action": "LAB-06 gönderim adedine bakın. Üç birimin tamamını tek iade olarak kaydedip yeni satırı kontrol edin.",
+          "check": "LAB-TRACK için üç adet LAB-06 içeren bir iade talebi görünür."
+        }
+      }
+    ]
+  },
+  {
+    "en": "File preview and validation",
+    "tr": "Dosya önizleme ve doğrulama",
+    "scenarios": [
+      {
+        "id": 61,
+        "start": "Import / Export",
+        "en": {
+          "title": "Inspect the blank import template",
+          "action": "Download the generic template and open its header row. Locate order_id, order_item_id and sku.",
+          "check": "The template supplies field names and contains no order data rows."
+        },
+        "tr": {
+          "title": "Boş aktarım şablonunu inceleme",
+          "action": "Genel şablonu indirip başlık satırını açın. order_id, order_item_id ve sku sütunlarını bulun.",
+          "check": "Şablonda alan adları bulunur ve sipariş verisi satırı yoktur."
+        }
+      },
+      {
+        "id": 62,
+        "start": "Import / Export",
+        "en": {
+          "title": "Preview the practice CSV",
+          "action": "Download the practice CSV, select it and click Preview file. Read the source columns and row count.",
+          "check": "The preview reports five data rows and includes order_id and unit_price."
+        },
+        "tr": {
+          "title": "Deneme CSV dosyasını önizleme",
+          "action": "Deneme CSV dosyasını indirip seçin ve Dosyayı önizle’ye basın. Kaynak sütunlara ve satır sayısına bakın.",
+          "check": "Önizleme beş veri satırı gösterir. order_id ve unit_price sütunları vardır."
+        }
+      },
+      {
+        "id": 63,
+        "start": "Import / Export",
+        "en": {
+          "title": "Read the Excel version",
+          "action": "Download the practice XLSX, preview it and find both LAB-NEW rows. Compare their order_item_id cells.",
+          "check": "The spreadsheet contains LAB-NEW-1 and LAB-NEW-2 under the same order."
+        },
+        "tr": {
+          "title": "Excel sürümünü okuma",
+          "action": "Deneme XLSX dosyasını indirip önizleyin. İki LAB-NEW satırındaki order_item_id hücrelerini karşılaştırın.",
+          "check": "Çalışma sayfasında aynı sipariş altında LAB-NEW-1 ve LAB-NEW-2 bulunur."
+        }
+      },
+      {
+        "id": 64,
+        "start": "Import / Export",
+        "en": {
+          "title": "Check an automatic column match",
+          "action": "Preview the practice CSV. In Map columns find order_item_id and order_id. Inspect their selected source columns.",
+          "check": "The item field maps to order_item_id and the order field maps to order_id."
+        },
+        "tr": {
+          "title": "Otomatik sütun eşleştirmesini denetleme",
+          "action": "Deneme CSV dosyasını önizleyin. Sütun eşleştirmesinde sipariş kalemi ve sipariş numarası alanlarının kaynaklarını inceleyin.",
+          "check": "Kalem alanı order_item_id ile, sipariş alanı order_id ile eşleşir."
+        }
+      },
+      {
+        "id": 65,
+        "start": "Import / Export",
+        "en": {
+          "title": "Recover a missing required mapping",
+          "action": "Preview the practice CSV. Set SKU to skip and validate. Restore sku and validate again.",
+          "check": "The first validation flags the missing mapping. The corrected version has four valid rows."
+        },
+        "tr": {
+          "title": "Eksik zorunlu eşleştirmeyi düzeltme",
+          "action": "Deneme CSV dosyasını önizleyin. SKU eşleştirmesini atlayıp doğrulayın. Yeniden sku seçip tekrar doğrulayın.",
+          "check": "İlk doğrulama eksik eşleştirmeyi bildirir. Düzeltmeden sonra dört geçerli satır vardır."
+        }
+      },
+      {
+        "id": 66,
+        "start": "Import / Export",
+        "en": {
+          "title": "Identify an invalid quantity",
+          "action": "Preview the practice CSV and validate with the suggested mappings. Find LAB-INVALID in the preview and read the row error.",
+          "check": "The line with quantity zero is rejected at spreadsheet row six."
+        },
+        "tr": {
+          "title": "Geçersiz adedi bulma",
+          "action": "Deneme CSV dosyasını önizleyip önerilen eşleştirmelerle doğrulayın. LAB-INVALID satırını ve hatasını bulun.",
+          "check": "Sıfır adetli kalem, dosyanın altıncı satırında reddedilir."
+        }
+      },
+      {
+        "id": 67,
+        "start": "Import / Export",
+        "en": {
+          "title": "Download the rejected-row evidence",
+          "action": "Validate the practice XLSX. Download the error report and inspect the first record’s row and reasons.",
+          "check": "The JSON report identifies row 6 and gives the quantity validation reason."
+        },
+        "tr": {
+          "title": "Hatalı satır raporunu indirme",
+          "action": "Deneme XLSX dosyasını doğrulayın. Hata raporunu indirip ilk kaydın row ve reasons alanlarına bakın.",
+          "check": "JSON raporu 6. satırı belirtir ve adet doğrulama nedenini gösterir."
+        }
+      },
+      {
+        "id": 68,
+        "start": "Import / Export",
+        "en": {
+          "title": "Check a proposed source change",
+          "action": "Use Trendyol, store Practice and the practice CSV. Preview and validate. Read the proposed updates before confirming.",
+          "check": "LAB-UPDATE is listed as changed. Its incoming status is confirmed."
+        },
+        "tr": {
+          "title": "Önerilen kaynak değişikliğini inceleme",
+          "action": "Trendyol ve Practice ile deneme CSV dosyasını önizleyip doğrulayın. Onaylamadan önce önerilen güncellemeleri okuyun.",
+          "check": "LAB-UPDATE değişen sipariş olarak listelenir. Dosyadaki durumu confirmed değeridir."
+        }
+      },
+      {
+        "id": 69,
+        "start": "Import / Export",
+        "en": {
+          "title": "Invalidate an old validation result",
+          "action": "Validate the sample CSV. Change the optional product_name mapping to skip, then inspect Confirm import.",
+          "check": "Confirmation is disabled until the changed mapping has been validated again."
+        },
+        "tr": {
+          "title": "Eski doğrulama sonucunu geçersiz kılma",
+          "action": "Örnek CSV’yi doğrulayın. İsteğe bağlı ürün adı eşleştirmesini atla olarak değiştirip aktarım onayına bakın.",
+          "check": "Değişen eşleştirme tekrar doğrulanana kadar aktarım onayı devre dışıdır."
+        }
+      },
+      {
+        "id": 70,
+        "start": "Import / Export",
+        "en": {
+          "title": "Replace the selected file before confirming",
+          "action": "Download both sample files. Validate the CSV, then choose the XLSX without importing. Preview the new file.",
+          "check": "The selected filename changes and the new preview requires its own validation."
+        },
+        "tr": {
+          "title": "Onaydan önce seçili dosyayı değiştirme",
+          "action": "İki örnek dosyayı da indirin. CSV’yi doğrulayıp aktarmadan XLSX’i seçin. Yeni dosyayı önizleyin.",
+          "check": "Seçili dosya adı değişir. Yeni önizleme için ayrı doğrulama gerekir."
+        }
+      }
+    ]
+  },
+  {
+    "en": "Import results",
+    "tr": "Aktarım sonuçları",
+    "scenarios": [
+      {
+        "id": 71,
+        "start": "Import / Export",
+        "en": {
+          "title": "Create a multiline order",
+          "action": "Preview and validate the practice CSV for Trendyol and Practice. Confirm, then search Orders for LAB-NEW.",
+          "check": "One new order contains two distinct lines, LAB-13 and LAB-14."
+        },
+        "tr": {
+          "title": "Birden fazla kalemli sipariş oluşturma",
+          "action": "Trendyol ve Practice için deneme CSV dosyasını önizleyip doğrulayın. Aktarımı onaylayıp siparişlerde LAB-NEW’i arayın.",
+          "check": "Tek yeni siparişte LAB-13 ve LAB-14 adlı iki ayrı kalem bulunur."
+        }
+      },
+      {
+        "id": 72,
+        "start": "Import / Export",
+        "en": {
+          "title": "Keep existing marketplace data",
+          "action": "Validate the practice file for Trendyol and Practice. Leave updates unchecked and confirm. Inspect LAB-UPDATE.",
+          "check": "One changed order is skipped. LAB-UPDATE remains New."
+        },
+        "tr": {
+          "title": "Mevcut pazaryeri verisini koruma",
+          "action": "Deneme dosyasını Trendyol ve Practice ile doğrulayın. Güncelleme kutusu boşken aktarımı onaylayıp LAB-UPDATE’i inceleyin.",
+          "check": "Değişen bir sipariş atlanır. LAB-UPDATE Yeni durumunda kalır."
+        }
+      },
+      {
+        "id": 73,
+        "start": "Import / Export",
+        "en": {
+          "title": "Apply an approved marketplace update",
+          "action": "Validate the sample in store Practice on Trendyol. Enable updates, confirm and reopen LAB-UPDATE.",
+          "check": "The result counts one update. LAB-UPDATE now shows Confirmed."
+        },
+        "tr": {
+          "title": "Onaylanan pazaryeri değişikliğini uygulama",
+          "action": "Örneği Trendyol ve Practice ile doğrulayın. Güncellemeleri etkinleştirip onaylayın ve LAB-UPDATE’i yeniden açın.",
+          "check": "Sonuçta bir güncelleme sayılır. LAB-UPDATE artık Onaylandı durumundadır."
+        }
+      },
+      {
+        "id": 74,
+        "start": "Import / Export",
+        "en": {
+          "title": "Recognize an existing identical order",
+          "action": "Validate the sample CSV in Trendyol and Practice. Compare the LAB-IMPORT row with its existing drawer, then confirm.",
+          "check": "The batch counts one duplicate. Searching LAB-IMPORT still returns one order."
+        },
+        "tr": {
+          "title": "Mevcut özdeş siparişi tanıma",
+          "action": "Örnek CSV’yi Trendyol ve Practice ile doğrulayın. LAB-IMPORT satırını mevcut ayrıntıyla karşılaştırıp aktarımı onaylayın.",
+          "check": "Aktarımda bir yinelenen sipariş sayılır. LAB-IMPORT aramasında tek sipariş çıkar."
+        }
+      },
+      {
+        "id": 75,
+        "start": "Import / Export",
+        "en": {
+          "title": "Replay a whole import",
+          "action": "Import the sample CSV into Trendyol and Practice with updates enabled. Validate the same file again.",
+          "check": "All three valid order references are duplicates on replay. The invalid row still fails."
+        },
+        "tr": {
+          "title": "Aktarımın tamamını tekrarlama",
+          "action": "Örnek CSV’yi güncellemeler açıkken Trendyol ve Practice için aktarın. Aynı dosyayı yeniden doğrulayın.",
+          "check": "Tekrarda üç geçerli siparişin tamamı yinelenmiştir. Hatalı satır yine reddedilir."
+        }
+      },
+      {
+        "id": 76,
+        "start": "Import / Export",
+        "en": {
+          "title": "Match equivalent CSV and Excel records",
+          "action": "Import the practice CSV with updates enabled. Choose the practice XLSX for the same Trendyol store Practice and validate.",
+          "check": "Changing the file format yields zero new orders and three duplicates."
+        },
+        "tr": {
+          "title": "CSV ve Excel kayıtlarını eşleştirme",
+          "action": "Deneme CSV dosyasını güncellemeler açıkken aktarın. Aynı Trendyol mağazası Practice için deneme XLSX dosyasını seçip doğrulayın.",
+          "check": "Dosya türü değiştiğinde sıfır yeni ve üç yinelenen sipariş görünür."
+        }
+      },
+      {
+        "id": 77,
+        "start": "Import / Export",
+        "en": {
+          "title": "Isolate two stores on one marketplace",
+          "action": "Set marketplace to Trendyol and store to GuideStore. Preview and validate the practice CSV before importing.",
+          "check": "Three valid order references are classified as new in this store."
+        },
+        "tr": {
+          "title": "Aynı pazaryerindeki iki mağazayı ayırma",
+          "action": "Pazaryerini Trendyol, mağazayı GuideStore seçin. Deneme CSV dosyasını aktarmadan önce önizleyip doğrulayın.",
+          "check": "Bu mağazada üç geçerli sipariş numarası da yeni olarak sınıflandırılır."
+        }
+      },
+      {
+        "id": 78,
+        "start": "Import / Export",
+        "en": {
+          "title": "Isolate the same store name across marketplaces",
+          "action": "Choose Amazon and store Practice. Validate the sample CSV and compare with validation under Trendyol and Practice.",
+          "check": "Amazon has three new references. Trendyol has one new, one changed and one duplicate."
+        },
+        "tr": {
+          "title": "Aynı mağaza adını pazaryerlerine göre ayırma",
+          "action": "Amazon ve Practice ile örnek CSV’yi doğrulayın. Sonucu Trendyol ve Practice doğrulamasıyla karşılaştırın.",
+          "check": "Amazon’da üç yeni numara vardır. Trendyol’da bir yeni, bir değişen ve bir yinelenen sipariş vardır."
+        }
+      },
+      {
+        "id": 79,
+        "start": "LAB-UPDATE",
+        "en": {
+          "title": "Preserve a seller note during an update",
+          "action": "Save Keep packing note in Internal notes. Import the practice CSV for Trendyol and Practice with updates enabled. Reopen the order.",
+          "check": "The status becomes Confirmed and the saved note still reads Keep packing note."
+        },
+        "tr": {
+          "title": "Güncelleme sırasında satıcı notunu koruma",
+          "action": "İç notlara Keep packing note yazıp kaydedin. Deneme CSV dosyasını Trendyol ve Practice için güncellemeler açıkken aktarın. Siparişi yeniden açın.",
+          "check": "Durum Onaylandı olur ve Keep packing note metni korunur."
+        }
+      },
+      {
+        "id": 80,
+        "start": "Import / Export",
+        "en": {
+          "title": "Reconcile an import-history entry",
+          "action": "Import the sample XLSX for Trendyol and Practice with updates enabled. Compare the result with the new history entry.",
+          "check": "The filename, store and counters match the run: one new, one updated, one duplicate and one rejected."
+        },
+        "tr": {
+          "title": "Aktarım geçmişi kaydını doğrulama",
+          "action": "Örnek XLSX’i Trendyol ve Practice için güncellemeler açıkken aktarın. Sonucu yeni geçmiş kaydıyla karşılaştırın.",
+          "check": "Dosya adı ve mağaza eşleşir. Sayaçlar bir yeni, bir güncellenen, bir yinelenen ve bir reddedilen gösterir."
+        }
+      }
+    ]
+  },
+  {
+    "en": "Exports and analytics",
+    "tr": "Dışa aktarım ve analiz",
+    "scenarios": [
+      {
+        "id": 81,
+        "start": "Orders",
+        "en": {
+          "title": "Export only the selected order",
+          "action": "Search LAB-PICK and download CSV. Compare the order_id and sku columns in the downloaded file.",
+          "check": "Two rows share LAB-PICK, one for LAB-03 and one for LAB-17."
+        },
+        "tr": {
+          "title": "Yalnız seçilen siparişi dışa aktarma",
+          "action": "LAB-PICK’i arayıp CSV indirin. Dosyadaki order_id ve sku sütunlarını karşılaştırın.",
+          "check": "İki satır da LAB-PICK numaralıdır. Birinde LAB-03, diğerinde LAB-17 vardır."
+        }
+      },
+      {
+        "id": 82,
+        "start": "Orders",
+        "en": {
+          "title": "Carry a status filter into Excel",
+          "action": "Select Cancelled and download XLSX. Inspect the status column and find LAB-CANCELLED.",
+          "check": "Every exported row has status CANCELLED, including the LAB-CANCELLED line."
+        },
+        "tr": {
+          "title": "Durum filtresini Excel çıktısına taşıma",
+          "action": "İptal edildi filtresini seçip XLSX indirin. status sütununu inceleyip LAB-CANCELLED kaydını bulun.",
+          "check": "LAB-CANCELLED kalemi dahil tüm çıktı satırlarında durum CANCELLED değeridir."
+        }
+      },
+      {
+        "id": 83,
+        "start": "Orders",
+        "en": {
+          "title": "Export beyond the current page",
+          "action": "Clear filters. From page one export CSV and count distinct order_id values in the file.",
+          "check": "The file covers all 100 starter orders even though one page displays 25."
+        },
+        "tr": {
+          "title": "Görünen sayfanın ötesini dışa aktarma",
+          "action": "Filtreleri temizleyin. İlk sayfadan CSV indirip dosyadaki benzersiz order_id değerlerini sayın.",
+          "check": "Bir sayfada 25 kayıt görünürken dosya başlangıçtaki 100 siparişin tamamını içerir."
+        }
+      },
+      {
+        "id": 84,
+        "start": "Orders",
+        "en": {
+          "title": "Check which fields leave the workspace",
+          "action": "Download an orders CSV and examine its header row for customer_name, shipping_address, sku and quantity.",
+          "check": "The standard export includes sku and quantity and omits both personal fields."
+        },
+        "tr": {
+          "title": "Dışarı aktarılan alanları denetleme",
+          "action": "Sipariş CSV dosyasını indirip başlık satırında customer_name, shipping_address, sku ve quantity alanlarını arayın.",
+          "check": "Standart çıktıda sku ve quantity bulunur. İki kişisel bilgi alanı dosyaya alınmaz."
+        }
+      },
+      {
+        "id": 85,
+        "start": "Inventory",
+        "en": {
+          "title": "Audit the stock CSV balances",
+          "action": "Expand Stock movements and download Inventory CSV. Compare LAB-02 on_hand, reserved and available with the screen.",
+          "check": "The exported LAB-02 balance is 120 on hand, three reserved and 117 available."
+        },
+        "tr": {
+          "title": "Stok CSV bakiyelerini denetleme",
+          "action": "Stok hareketlerini açıp Stok CSV dosyasını indirin. LAB-02 için on_hand, reserved ve available değerlerini ekranla karşılaştırın.",
+          "check": "LAB-02 çıktısında elde 120, ayrılan üç ve kullanılabilir 117 vardır."
+        }
+      },
+      {
+        "id": 86,
+        "start": "Inventory",
+        "en": {
+          "title": "Check stock locations in Excel",
+          "action": "Download Inventory XLSX under Stock movements and find LAB-24. Compare its location with Inventory.",
+          "check": "The workbook has 24 stock rows. LAB-24 is at A-24."
+        },
+        "tr": {
+          "title": "Excel’de stok konumlarını kontrol etme",
+          "action": "Stok hareketleri bölümünden Stok XLSX dosyasını indirip LAB-24’ü bulun. Konumunu Stok ekranıyla karşılaştırın.",
+          "check": "Dosyada 24 stok satırı vardır. LAB-24 konumu A-24’tür."
+        }
+      },
+      {
+        "id": 87,
+        "start": "Analytics",
+        "en": {
+          "title": "Separate currency totals",
+          "action": "Open Order value by currency. Read the currency heading on each card and the three amount labels.",
+          "check": "TRY, USD, EUR and MRU each have gross, cancelled and completed amounts."
+        },
+        "tr": {
+          "title": "Para birimi toplamlarını ayrı okuma",
+          "action": "Para birimine göre sipariş değeri bölümünde her kartın para birimine ve üç tutar etiketine bakın.",
+          "check": "TRY, USD, EUR ve MRU için brüt, iptal ve tamamlanan tutarlar ayrı ayrı gösterilir."
+        }
+      },
+      {
+        "id": 88,
+        "start": "Analytics",
+        "en": {
+          "title": "Reconcile a cancellation amount",
+          "action": "Note TRY gross and cancelled values. In Orders cancel LAB-CANCEL, then revisit Analytics.",
+          "check": "The cancelled TRY amount increases by 33.00 and the gross TRY amount stays the same."
+        },
+        "tr": {
+          "title": "İptal tutarındaki değişikliği doğrulama",
+          "action": "TRY brüt ve iptal tutarlarını yazın. Siparişlerde LAB-CANCEL’i iptal edip Analizler’e dönün.",
+          "check": "TRY iptal tutarı 33,00 artar ve brüt TRY tutarı aynı kalır."
+        }
+      },
+      {
+        "id": 89,
+        "start": "Analytics",
+        "en": {
+          "title": "Reconcile a completed order value",
+          "action": "Read the completed amount for SAMPLE-003’s currency. Advance SAMPLE-003 from Shipped to Completed and revisit its currency card.",
+          "check": "The completed amount rises by that order’s total. The gross amount is unchanged."
+        },
+        "tr": {
+          "title": "Tamamlanan sipariş değerini doğrulama",
+          "action": "SAMPLE-003’ün para birimindeki tamamlanan tutarı okuyun. Siparişi Kargoya verildi’den Tamamlandı’ya taşıyıp aynı karta dönün.",
+          "check": "Tamamlanan tutar sipariş toplamı kadar artar. Brüt tutar aynı kalır."
+        }
+      },
+      {
+        "id": 90,
+        "start": "Analytics",
+        "en": {
+          "title": "Measure a low-stock recovery",
+          "action": "Note the Low stock metric. In Inventory add three units to LAB-05 with Adjust, then return to Analytics.",
+          "check": "LAB-05 now has five available against a minimum of four. The low-stock count falls by one."
+        },
+        "tr": {
+          "title": "Düşük stok sayısındaki azalmayı ölçme",
+          "action": "Düşük stok sayısını not edin. Stok düzeltmesiyle LAB-05’e üç birim ekleyip Analizler’e dönün.",
+          "check": "LAB-05 kullanılabilir miktarı beş, alt sınırı dörttür. Düşük stok sayısı bir azalır."
+        }
+      }
+    ]
+  },
+  {
+    "en": "Working across screens",
+    "tr": "Ekranlar arası çalışma",
+    "scenarios": [
+      {
+        "id": 91,
+        "start": "Overview",
+        "en": {
+          "title": "Watch a reservation in another tab",
+          "action": "Open the practice URL in a second tab of the same browser profile and show Inventory. Reserve LAB-CHAIN in the first tab.",
+          "check": "Without a reload the second tab shows LAB-01 with 20 on hand, five reserved and 15 available."
+        },
+        "tr": {
+          "title": "Ayırma işlemini ikinci sekmede izleme",
+          "action": "Aynı tarayıcı profilinde deneme adresini ikinci sekmede açıp Stok sayfasına gidin. İlk sekmede LAB-CHAIN için stok ayırın.",
+          "check": "Sayfayı yenilemeden ikinci sekmede LAB-01 için elde 20, ayrılan beş ve kullanılabilir 15 görünür."
+        }
+      },
+      {
+        "id": 92,
+        "start": "Overview",
+        "en": {
+          "title": "Synchronize an open order drawer",
+          "action": "Open LAB-TRACK in two practice tabs in the same browser. In the first, save SYNC-TRACK as tracking number. Leave the second drawer open.",
+          "check": "The second drawer shows SYNC-TRACK without reopening the order."
+        },
+        "tr": {
+          "title": "Açık sipariş ayrıntılarını eşitleme",
+          "action": "Aynı tarayıcıda LAB-TRACK’i iki deneme sekmesinde açın. İlkinde takip numarasını SYNC-TRACK olarak kaydedin. İkinci pencereyi açık tutun.",
+          "check": "Siparişi yeniden açmadan ikinci ayrıntı penceresinde SYNC-TRACK görünür."
+        }
+      },
+      {
+        "id": 93,
+        "start": "Overview",
+        "en": {
+          "title": "Protect an unsaved field while another changes",
+          "action": "In one practice tab type Draft parcel in LAB-TRACK notes and keep the field focused. In another tab save a new provider on the same order.",
+          "check": "The first drawer receives the provider update while Draft parcel remains in the notes field."
+        },
+        "tr": {
+          "title": "Başka alan değişirken taslağı koruma",
+          "action": "Bir deneme sekmesinde LAB-TRACK iç notlarına Draft parcel yazıp alanı açık bırakın. Diğer sekmede aynı siparişe yeni bir firma kaydedin.",
+          "check": "İlk pencerede firma güncellenir ve not alanında Draft parcel metni kalır."
+        }
+      },
+      {
+        "id": 94,
+        "start": "Fulfillment",
+        "en": {
+          "title": "Watch an order move between board columns",
+          "action": "Open Fulfillment in two practice tabs. In the first advance LAB-CHAIN to Preparing. Find it in the second tab.",
+          "check": "The second board shows LAB-CHAIN in Preparing without a manual refresh."
+        },
+        "tr": {
+          "title": "Siparişin sütun değişimini izleme",
+          "action": "Sipariş hazırlamayı iki deneme sekmesinde açın. İlkinde LAB-CHAIN’i Hazırlanıyor aşamasına taşıyıp ikinci sekmede bulun.",
+          "check": "İkinci panoda LAB-CHAIN sayfayı yenilemeden Hazırlanıyor sütununda görünür."
+        }
+      },
+      {
+        "id": 95,
+        "start": "Returns",
+        "en": {
+          "title": "Receive a return on a second screen",
+          "action": "Keep Returns open in one practice tab. In another, record one unit from LAB-RETURN. Receive the new row in the first tab.",
+          "check": "The new row appears automatically and changes to Received when accepted."
+        },
+        "tr": {
+          "title": "İadeyi ikinci ekranda teslim alma",
+          "action": "Bir deneme sekmesinde İadeler’i açık tutun. Diğerinde LAB-RETURN için bir birim iade açın. İlk sekmedeki yeni satırı teslim alın.",
+          "check": "Yeni satır otomatik görünür ve teslim aldığınızda durumu Teslim alındı olur."
+        }
+      },
+      {
+        "id": 96,
+        "start": "Overview",
+        "en": {
+          "title": "Watch the total after an import",
+          "action": "Keep Overview open in one practice tab. In another import the practice CSV into Trendyol and Practice, then check Total orders.",
+          "check": "Total orders rises from 100 to 101 even though the new order has two lines."
+        },
+        "tr": {
+          "title": "Aktarım sonrası sipariş sayısını izleme",
+          "action": "Bir deneme sekmesinde Genel bakış’ı açık bırakın. Diğerinde deneme CSV dosyasını Trendyol ve Practice için aktarın. Toplam sipariş sayısına bakın.",
+          "check": "Yeni sipariş iki kalemli olsa da toplam sipariş sayısı 100’den 101’e çıkar."
+        }
+      },
+      {
+        "id": 97,
+        "start": "Orders",
+        "en": {
+          "title": "Compare the same order in two languages",
+          "action": "Open LAB-CHAIN in two practice tabs. Set one tab to EN and the other to TR using the header before opening each drawer.",
+          "check": "The labels and amount formatting follow each tab’s language. Both show five LAB-01 units and the same total."
+        },
+        "tr": {
+          "title": "Aynı siparişi iki dilde karşılaştırma",
+          "action": "İki deneme sekmesinin birini EN, diğerini TR yapın. Her ikisinde de LAB-CHAIN siparişini açın.",
+          "check": "Etiketler ve tutar biçimi sekmenin diline uyar. İki ekranda da beş LAB-01 ve aynı toplam vardır."
+        }
+      },
+      {
+        "id": 98,
+        "start": "Settings",
+        "en": {
+          "title": "Retain a language choice after reload",
+          "action": "Choose the other language in Settings. Reload the practice tab and inspect the header and navigation.",
+          "check": "The selected language is retained and the workspace is still the practice workspace."
+        },
+        "tr": {
+          "title": "Yenilemeden sonra dil tercihini koruma",
+          "action": "Ayarlar’da diğer dili seçin. Deneme sekmesini yenileyip üst çubuk ve gezinme menüsünü kontrol edin.",
+          "check": "Seçilen dil korunur ve deneme alanı açık kalır."
+        }
+      },
+      {
+        "id": 99,
+        "start": "Overview",
+        "en": {
+          "title": "Keep live and practice balances separate",
+          "action": "Keep your regular Inventory open in a second tab and note its stock-card count. In practice add GUIDE-ISOLATED with one unit.",
+          "check": "Practice gains a stock card. The regular inventory’s card count stays the same after reload."
+        },
+        "tr": {
+          "title": "Asıl alan ile deneme alanını ayrı tutma",
+          "action": "İkinci sekmede asıl Stok ekranını açık tutup kart sayısını not edin. Deneme alanında GUIDE-ISOLATED koduyla bir birim ekleyin.",
+          "check": "Deneme alanına bir kart eklenir. Asıl stokta sayfa yenilendiğinde kart sayısı aynı kalır."
+        }
+      },
+      {
+        "id": 100,
+        "start": "Overview",
+        "en": {
+          "title": "Restore the starting point across tabs",
+          "action": "Use disposable practice data for this exercise. Reserve LAB-CHAIN and open Inventory in a second practice tab. In the guide choose Reset practice data and confirm.",
+          "check": "LAB-01 returns to 20 available and zero reserved in the second tab. Overview shows 100 starter orders again."
+        },
+        "tr": {
+          "title": "Başlangıç verilerini sekmelerde geri yükleme",
+          "action": "Bu alıştırmada silinebilecek deneme verilerini kullanın. LAB-CHAIN için stok ayırıp ikinci deneme sekmesinde Stok’u açın. Kılavuzda Deneme verilerini sıfırla’yı seçip onaylayın.",
+          "check": "İkinci sekmede LAB-01 yeniden 20 kullanılabilir ve sıfır ayrılmış birime döner. Genel bakış tekrar 100 başlangıç siparişi gösterir."
+        }
+      }
+    ]
+  }
+]
