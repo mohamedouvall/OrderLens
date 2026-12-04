@@ -96,12 +96,13 @@ a:focus-visible {
 .search-input input {
   min-height: calc(2.75rem - 2px);
 }
-@container (max-width:890px) {
+/* Reserve space for the longest translated option and the native arrow. */
+@container (max-width:65rem) {
   .order-toolbar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@container (max-width:445px) {
+@container (max-width:35rem) {
   .order-toolbar {
     grid-template-columns: 1fr;
   }

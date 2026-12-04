@@ -127,6 +127,7 @@ export async function checkPractice(browser, origin, lang) {
   try {
     const p = await context.newPage(),
       stock = await context.newPage();
+    await p.bringToFront();
     const errors = [];
     for (const page of [p, stock]) {
       page.setDefaultTimeout(20000);
@@ -280,14 +281,11 @@ export async function checkPractice(browser, origin, lang) {
             parseFloat(s.paddingLeft) -
             parseFloat(s.paddingRight) -
             12;
-          if (
-            [...el.options].some(
-              (o) => ctx.measureText(o.text).width > available + 1,
-            )
-          )
-            failures.push(
-              "option too wide for " + el.getAttribute("aria-label"),
-            );
+          for (const option of el.options) {
+            const width = ctx.measureText(option.text).width;
+            if (width > available + 1)
+              failures.push(`"${option.text}" needs ${Math.ceil(width)}px, has ${Math.floor(available)}px`);
+          }
         }
         if (
           filters.some((a, i) =>
