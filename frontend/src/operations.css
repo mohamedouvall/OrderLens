@@ -45,6 +45,13 @@ a:focus-visible {
 .orders-panel {
   container-type: inline-size;
 }
+.stock-view {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-block: 1rem;
+}
 .order-toolbar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -129,7 +136,9 @@ a:focus-visible {
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 12px;
 }
-.practice-guide[open] + .practice-hint {display:none;}
+.practice-guide[open] + .practice-hint {
+  display: none;
+}
 .guide-controls label {
   display: grid;
   gap: 5px;

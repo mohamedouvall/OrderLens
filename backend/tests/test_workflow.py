@@ -22,6 +22,30 @@ def setup_function():
     Base.metadata.create_all(engine)
 
 
+def test_archive_and_restore_preserve_balances_history_and_existing_orders():
+    api = '/api/practice/v1'
+    assert client.post(api+'/practice/reset').is_success
+    def get(path): return client.get(api+path).json()
+    card = next(i for i in get('/inventory') if i['sku']=='LAB-05')
+    route = api+f"/inventory/{card['id']}/archive"
+    old_alerts = get('/analytics/summary')['low_stock']
+    ledger = get('/inventory/movements')
+    for _ in range(2):
+        assert client.patch(route,json={'archived':True}).is_success
+    assert card['sku'] not in [i['sku'] for i in get('/inventory')]
+    assert get('/inventory?archived=true') == [{**card, 'archived':True}]
+    assert get('/analytics/summary')['low_stock'] == old_alerts-1
+    assert get('/inventory/movements') == ledger
+    assert get('/orders?q=LAB-SHORT')['items'][0]['items'][0]['sku']=='LAB-05'
+    assert 'LAB-05' not in client.get(api+'/exports/inventory').text
+    assert 'LAB-05' in client.get(api+'/exports/inventory?archived=true').text
+    assert client.patch(route.replace(api,'/api/v1'),json={'archived':True}).status_code==404
+    assert client.patch(route,json={'archived':False}).is_success
+    assert next(i for i in get('/inventory') if i['sku']=='LAB-05') == card
+    assert client.get('/api/v1/orders').json()['total']==0
+    assert client.get('/api/v1/imports').json()==[]
+
+
 def test_practice_workspace_isolation_reset_and_stock_workflow():
     prefix = '/api/practice/v1'
     assert upload().json()['new_orders'] == 1

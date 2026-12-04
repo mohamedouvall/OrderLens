@@ -1,4 +1,11 @@
-import { api, apiRoot, practice, updateKey } from "./workspace";
+import {
+  api,
+  apiRoot,
+  practice,
+  practiceClosedKey,
+  practiceIsClosed,
+  updateKey,
+} from "./workspace";
 import {
   PracticeGuide,
   PracticeHint,
@@ -60,6 +67,7 @@ export type Order = {
   }[];
 };
 type Inv = {
+  archived: boolean;
   id: number;
   sku: string;
   product_name: string;
@@ -116,6 +124,29 @@ const labels = {
   },
 };
 export function App() {
+  const [practiceClosed, setPracticeClosed] = useState(practiceIsClosed);
+  const [showArchived, setShowArchived] = useState(false);
+  function closePractice() {
+    localStorage.setItem(practiceClosedKey, "1");
+    setPracticeClosed(true);
+    if (practice) window.location.replace("?");
+  }
+  useEffect(() => {
+    function sync() {
+      const closed = practiceIsClosed();
+      setPracticeClosed(closed);
+      if (practice && closed) window.location.replace("?");
+    }
+    function storage(e: StorageEvent) {
+      if (e.key === practiceClosedKey || e.key === null) sync();
+    }
+    window.addEventListener("storage", storage);
+    window.addEventListener("pageshow", sync);
+    return () => {
+      window.removeEventListener("storage", storage);
+      window.removeEventListener("pageshow", sync);
+    };
+  }, []);
   const [guideChoice, setGuideChoice] = useState(1);
   const [activeScenario, setActiveScenario] = useState<PracticeScenario | null>(
     null,
@@ -289,7 +320,9 @@ export function App() {
         setTotal(d.total);
       })
       .catch(fail);
-    api<Inv[]>("/inventory", opts).then(setInventory).catch(fail);
+    api<Inv[]>("/inventory?archived=" + showArchived, opts)
+      .then(setInventory)
+      .catch(fail);
     api<typeof returns>("/returns", opts).then(setReturns).catch(fail);
     api<typeof imports>("/imports", opts).then(setImports).catch(fail);
     api<typeof alerts>("/assistant", opts).then(setAlerts).catch(fail);
@@ -298,7 +331,7 @@ export function App() {
       controller.abort();
     };
   };
-  useEffect(refresh, [orderQuery, pageNo, revision]);
+  useEffect(refresh, [orderQuery, pageNo, revision, showArchived]);
   const run = async (fn: () => Promise<unknown>) => {
     setBusy(true);
     setError("");
@@ -455,7 +488,7 @@ export function App() {
           <header className="topbar">
             <div>
               <div className="eyebrow">
-                {practice ? tr("Practice workspace") + " /" : tr("WORKSPACE /")}{" "}
+                {tr(practice ? "Practice workspace" : "My workspace")} /{" "}
                 {tr(page).toLocaleUpperCase(locale)}
               </div>
               <h1>{tr(page)}</h1>
@@ -466,14 +499,17 @@ export function App() {
               </p>
             </div>
             <div className="top-actions">
-              <a
-                className="workspace-switch"
-                href={practice ? "?" : "?workspace=practice"}
-              >
-                {tr(
-                  practice ? "Back to my workspace" : "Open practice workspace",
-                )}
-              </a>
+              {practice ? (
+                <button className="workspace-switch" onClick={closePractice}>
+                  {tr("Close practice workspace")}
+                </button>
+              ) : (
+                !practiceClosed && (
+                  <a className="workspace-switch" href="?workspace=practice">
+                    {tr("Open practice workspace")}
+                  </a>
+                )
+              )}
               <select
                 aria-label={tr("Language")}
                 value={lang}
@@ -667,6 +703,7 @@ export function App() {
                           );
                           setLateOnly(a.href.includes("shipping"));
                           setLowOnly(a.href.includes("inventory"));
+                          setShowArchived(false);
                           setPage(
                             a.href.includes("inventory")
                               ? "Inventory"
@@ -1025,6 +1062,19 @@ export function App() {
                   <Plus size={15} /> {tr("Add SKU")}
                 </button>
               </div>
+              <label className="stock-view">
+                {tr("Stock cards")}
+                <select
+                  value={showArchived ? "archived" : "active"}
+                  onChange={(e) => {
+                    setLowOnly(false);
+                    setShowArchived(e.target.value === "archived");
+                  }}
+                >
+                  <option value="active">{tr("Active items")}</option>
+                  <option value="archived">{tr("Archived items")}</option>
+                </select>
+              </label>
               <div className="table-wrap">
                 <table>
                   <thead>
@@ -1041,7 +1091,11 @@ export function App() {
                   </thead>
                   <tbody>
                     {inventory
-                      .filter((i) => !lowOnly || i.available <= i.minimum)
+                      .filter(
+                        (i) =>
+                          Boolean(i.archived) === showArchived &&
+                          (!lowOnly || i.available <= i.minimum),
+                      )
                       .map((i) => (
                         <tr key={i.id}>
                           <td className="strong">{i.sku}</td>
@@ -1062,29 +1116,50 @@ export function App() {
                           </td>
                           <td>{i.minimum}</td>
                           <td>
+                            {!i.archived && (
+                              <button
+                                className="text-button"
+                                onClick={() => {
+                                  const quantity = Number(
+                                    prompt(tr("Adjustment quantity (+/-)")),
+                                  );
+                                  if (!quantity) return;
+                                  run(() =>
+                                    api("/inventory/adjustments", {
+                                      method: "POST",
+                                      headers: {
+                                        "Content-Type": "application/json",
+                                      },
+                                      body: JSON.stringify({
+                                        sku: i.sku,
+                                        quantity,
+                                        reference: crypto.randomUUID(),
+                                      }),
+                                    }),
+                                  );
+                                }}
+                              >
+                                {tr("Adjust")}
+                              </button>
+                            )}
                             <button
                               className="text-button"
-                              onClick={() => {
-                                const quantity = Number(
-                                  prompt(tr("Adjustment quantity (+/-)")),
-                                );
-                                if (!quantity) return;
+                              disabled={busy}
+                              onClick={() =>
                                 run(() =>
-                                  api("/inventory/adjustments", {
-                                    method: "POST",
+                                  api("/inventory/" + i.id + "/archive", {
+                                    method: "PATCH",
                                     headers: {
                                       "Content-Type": "application/json",
                                     },
                                     body: JSON.stringify({
-                                      sku: i.sku,
-                                      quantity,
-                                      reference: crypto.randomUUID(),
+                                      archived: !i.archived,
                                     }),
                                   }),
-                                );
-                              }}
+                                )
+                              }
                             >
-                              {tr("Adjust")}
+                              {tr(i.archived ? "Restore item" : "Archive item")}
                             </button>
                           </td>
                         </tr>
@@ -1093,13 +1168,19 @@ export function App() {
                 </table>
                 {!inventory.length && (
                   <Empty
-                    text={tr("Add a SKU to start tracking local stock.")}
+                    text={tr(
+                      showArchived
+                        ? "No archived items."
+                        : "Add a SKU to start tracking local stock.",
+                    )}
                   />
                 )}
               </div>
             </section>
           )}
-          {page === "Inventory" && <StockHistory revision={revision} />}
+          {page === "Inventory" && (
+            <StockHistory revision={revision} archived={showArchived} />
+          )}
           {page === "Returns" && (
             <section className="panel">
               <div className="panel-head">
@@ -1527,6 +1608,25 @@ export function App() {
           {page === "Settings" && (
             <section className="panel narrow">
               <h2>{tr("Preferences")}</h2>
+              <h3>{tr("Practice workspace")}</h3>
+              <p>
+                {tr(
+                  "Close practice to hide its shortcut on this browser. Your exercises are saved.",
+                )}
+              </p>
+              {practiceClosed ? (
+                <a
+                  href="?workspace=practice"
+                  onClick={() => localStorage.removeItem(practiceClosedKey)}
+                >
+                  {tr("Reopen practice workspace")}
+                </a>
+              ) : (
+                <button onClick={closePractice}>
+                  {tr("Close practice workspace")}
+                </button>
+              )}
+              <div className="divider" />
               <p>
                 {tr(
                   "OrderLens stores your data in the local SQLite database. Marketplace updates are never sent externally.",

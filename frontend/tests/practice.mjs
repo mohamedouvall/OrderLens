@@ -284,7 +284,9 @@ export async function checkPractice(browser, origin, lang) {
           for (const option of el.options) {
             const width = ctx.measureText(option.text).width;
             if (width > available + 1)
-              failures.push(`"${option.text}" needs ${Math.ceil(width)}px, has ${Math.floor(available)}px`);
+              failures.push(
+                `"${option.text}" needs ${Math.ceil(width)}px, has ${Math.floor(available)}px`,
+              );
           }
         }
         if (
@@ -339,11 +341,38 @@ export async function checkPractice(browser, origin, lang) {
         .total,
       100,
     );
+    const card = stock
+      .getByRole("row")
+      .filter({
+        has: stock.getByRole("cell", { name: "LAB-05", exact: true }),
+      });
+    await btn(card, tr ? "Ürünü arşivle" : "Archive item").click();
+    await card.waitFor({ state: "detached" });
     await p.locator(".workspace-switch").click();
+    await stock.waitForURL((url) => !url.searchParams.has("workspace"));
+    await p.reload();
+    assert.equal(await p.locator(".workspace-switch").count(), 0);
+    await p.goto(origin + "/?workspace=practice");
+    await p.waitForURL((url) => !url.searchParams.has("workspace"));
     assert.equal(
       (await (await p.request.get(origin + "/api/v1/orders")).json()).total,
       10,
     );
+    await nav(p, "Settings", "Ayarlar");
+    await p
+      .getByRole("link", {
+        name: tr ? "Deneme alanını yeniden aç" : "Reopen practice workspace",
+      })
+      .click();
+    await nav(p, "Inventory", "Stok");
+    await p.locator(".stock-view select").selectOption("archived");
+    const archived = p
+      .getByRole("row")
+      .filter({ has: p.getByRole("cell", { name: "LAB-05", exact: true }) });
+    await btn(archived, tr ? "Ürünü geri yükle" : "Restore item").click();
+    await archived.waitFor({ state: "detached" });
+    await p.locator(".stock-view select").selectOption("active");
+    await archived.waitFor();
     assert.deepEqual(errors, []);
     console.log(
       lang.toUpperCase() +

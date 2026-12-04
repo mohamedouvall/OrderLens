@@ -3,4 +3,9 @@ import ReactDOM from 'react-dom/client'
 import {App} from './App'
 import './style.css'
 import './operations.css'
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>)
+import {practiceRequested, practiceIsClosed} from './workspace'
+if (practiceRequested && practiceIsClosed()) {
+  window.location.replace('?')
+} else {
+  ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>)
+}

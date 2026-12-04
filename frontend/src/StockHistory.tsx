@@ -9,7 +9,13 @@ type Movement = {
   quantity: number;
   created_at: string;
 };
-export function StockHistory({ revision }: { revision: number }) {
+export function StockHistory({
+  revision,
+  archived,
+}: {
+  revision: number;
+  archived: boolean;
+}) {
   const { tr, locale } = useLocale();
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<Movement[]>([]);
@@ -37,10 +43,14 @@ export function StockHistory({ revision }: { revision: number }) {
           {tr("Search SKU")}
           <input value={sku} onChange={(e) => setSku(e.target.value)} />
         </label>
-        <a href={apiRoot + "/exports/inventory?format=csv"}>
+        <a
+          href={apiRoot + "/exports/inventory?format=csv&archived=" + archived}
+        >
           {tr("Inventory CSV")}
         </a>
-        <a href={apiRoot + "/exports/inventory?format=xlsx"}>
+        <a
+          href={apiRoot + "/exports/inventory?format=xlsx&archived=" + archived}
+        >
           {tr("Inventory XLSX")}
         </a>
       </div>

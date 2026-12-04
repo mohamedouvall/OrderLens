@@ -84,6 +84,7 @@ class Inventory(Base):
     on_hand: Mapped[int] = mapped_column(Integer, default=0)
     reserved: Mapped[int] = mapped_column(Integer, default=0)
     minimum: Mapped[int] = mapped_column(Integer, default=0)
+    archived: Mapped[bool] = mapped_column(default=False, server_default='0')
 
 class Movement(Base):
     __tablename__ = 'stock_movements'
@@ -120,11 +121,17 @@ class ReturnRecord(Base):
     created_at: Mapped[str] = mapped_column(String(32))
 
 Base.metadata.create_all(engine)
+def upgrade_inventory(connection):
+    columns = {row[1] for row in connection.exec_driver_sql("PRAGMA table_info(inventory)")}
+    if 'archived' not in columns:
+        connection.exec_driver_sql("ALTER TABLE inventory ADD COLUMN archived BOOLEAN NOT NULL DEFAULT 0")
+
 def upgrade_import_history(database):
     # Existing databases predate the separate count for changed orders a
     # seller chose to skip. Their historical duplicate counts stay intact.
     with database.begin() as connection:
         connection.exec_driver_sql("BEGIN IMMEDIATE")
+        upgrade_inventory(connection)
         columns={row[1] for row in connection.exec_driver_sql("PRAGMA table_info(import_batches)")}
         if 'skipped_orders' not in columns:
             connection.exec_driver_sql("ALTER TABLE import_batches ADD COLUMN skipped_orders INTEGER NOT NULL DEFAULT 0")
@@ -506,15 +513,29 @@ class InventoryCreate(BaseModel):
 class Adjustment(BaseModel):
     sku:str; quantity:int; reference:str=Field(min_length=1)
 @app.get(API+'/inventory')
-def inventory(q:str=''):
+def inventory(q:str='', archived:bool=False):
     with workspace_sessions.get()() as db:
-        stmt=select(Inventory)
+        stmt=select(Inventory).where(Inventory.archived == archived)
         if q: stmt=stmt.where(Inventory.sku.contains(q))
-        return [{**{k:getattr(i,k) for k in ('id','sku','product_name','category','location','on_hand','reserved','minimum')},'available':i.on_hand-i.reserved} for i in db.scalars(stmt.order_by(Inventory.sku))]
+        return [{**{k:getattr(i,k) for k in ('id','sku','product_name','category','location','on_hand','reserved','minimum','archived')},'available':i.on_hand-i.reserved} for i in db.scalars(stmt.order_by(Inventory.sku))]
+
+class InventoryArchive(BaseModel):
+    archived: bool
+
+@app.patch(API+'/inventory/{inventory_id}/archive')
+def archive_inventory(inventory_id:int, payload:InventoryArchive):
+    with write_transaction() as db:
+        item = db.get(Inventory, inventory_id)
+        if item is None:
+            raise HTTPException(404, 'Stock card not found')
+        item.archived = payload.archived
+        return {'id': item.id, 'archived': item.archived}
 @app.post(API+'/inventory',status_code=201)
 def add_inventory(payload:InventoryCreate):
     with write_transaction() as db:
-        if db.scalar(select(Inventory).where(Inventory.sku==payload.sku)): raise HTTPException(409,'SKU exists')
+        existing = db.scalar(select(Inventory).where(Inventory.sku==payload.sku))
+        if existing:
+            raise HTTPException(409, 'SKU is archived. Restore it from Archived items.' if existing.archived else 'SKU exists')
         i=Inventory(**payload.model_dump(exclude={'on_hand'})); db.add(i); db.flush()
         if payload.on_hand: inventory_event(db,i.sku,'INITIAL_STOCK',payload.on_hand,f'initial:{i.sku}')
         return {'id':i.id,'sku':i.sku}
@@ -602,7 +623,7 @@ FINISHED_SOURCE={'SHIPPED','DELIVERED','CANCELLED','RETURN_REQUESTED','RETURNED'
 def analytics():
     today=datetime.now(timezone.utc).date().isoformat()
     with workspace_sessions.get()() as db:
-        orders=db.scalars(select(Order)).all(); inv=db.scalars(select(Inventory)).all()
+        orders=db.scalars(select(Order)).all(); inv=db.scalars(select(Inventory).where(Inventory.archived == False)).all()
         money_by_currency=defaultdict(lambda:{'gross':0,'cancelled':0,'completed':0})
         for o in orders:
             m=money_by_currency[o.currency]; m['gross']+=o.total_minor
@@ -633,9 +654,9 @@ def export_orders(format:str='csv',include_personal:bool=False,marketplace:str='
     b=io.StringIO(); w=csv.writer(b); w.writerow(headers); w.writerows(rows)
     return Response(b.getvalue(),media_type='text/csv',headers={'Content-Disposition':'attachment; filename=orders.csv'})
 @app.get(API+'/exports/inventory')
-def export_inventory(format:str='csv'):
+def export_inventory(format:str='csv', archived:bool=False):
     with workspace_sessions.get()() as db:
-        records=db.scalars(select(Inventory).order_by(Inventory.sku)).all()
+        records=db.scalars(select(Inventory).where(Inventory.archived == archived).order_by(Inventory.sku)).all()
         headers=['sku','product_name','category','location','on_hand','reserved','available','minimum']
         rows=[[safe_cell(i.sku),safe_cell(i.product_name),safe_cell(i.category),safe_cell(i.location),i.on_hand,i.reserved,i.on_hand-i.reserved,i.minimum] for i in records]
     if format=='xlsx':

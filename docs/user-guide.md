@@ -10,7 +10,7 @@
 
 ## Practice in English
 
-Choose **Open practice workspace** and expand **Practice scenarios (100)** on Overview. Select one of ten topics or search across all 100 exercises by number, order reference or task. Read the instructions and expected result, then use the arrow button to open the starting order or screen. For example, search **035** to combine two orders into a four-unit picking line, or **069** to check that a mapping change requires fresh validation. If a previous exercise changed your starting records, reset the practice data before beginning. **Back to my workspace** opens your regular orders. Use two tabs at the same practice URL in the same browser profile for scenarios 091–096.
+Choose **Open practice workspace** and expand **Practice scenarios (100)** on Overview. Select one of ten topics or search across all 100 exercises by number, order reference or task. Read the instructions and expected result, then use the arrow button to open the starting order or screen. For example, search **035** to combine two orders into a four-unit picking line, or **069** to check that a mapping change requires fresh validation. If a previous exercise changed your starting records, reset the practice data before beginning. **Close practice workspace** returns to My workspace and hides the shortcut in this browser. Reopen it in Settings. Closing practice preserves your exercises. Use two tabs at the same practice URL in the same browser profile for scenarios 091–096.
 
 | Feature | What to try | What to check |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ Choose **Open practice workspace** and expand **Practice scenarios (100)** on Ov
 
 ## Türkçe deneme kılavuzu
 
-**Deneme alanını aç** bağlantısını seçip Genel bakış sayfasında **Deneme senaryoları (100)** bölümünü açın. On konudan birini seçebilir veya 100 alıştırmayı numara, sipariş numarası ya da işlem adına göre arayabilirsiniz. Yönergeyi ve beklenen sonucu okuyup oklu düğmeyle ilgili siparişi veya ekranı açın. Örneğin iki sipariş için toplam dört birimlik toplama satırını görmek üzere **035**, eşleştirme değişince yeniden doğrulama gerektiğini denemek üzere **069** araması yapın. Önceki denemeler başlangıç verilerinizi değiştirdiyse **Deneme verilerini sıfırla** ile 100 siparişi ve 24 stok kartını geri yükleyebilirsiniz. 091–096 numaralı senaryolarda aynı tarayıcı profilinde aynı deneme adresini iki sekmede açın. Kendi siparişlerinize dönmek için **Çalışma alanıma dön** bağlantısını seçin.
+**Deneme alanını aç** bağlantısını seçip Genel bakış sayfasında **Deneme senaryoları (100)** bölümünü açın. On konudan birini seçebilir veya 100 alıştırmayı numara, sipariş numarası ya da işlem adına göre arayabilirsiniz. Yönergeyi ve beklenen sonucu okuyup oklu düğmeyle ilgili siparişi veya ekranı açın. Örneğin iki sipariş için toplam dört birimlik toplama satırını görmek üzere **035**, eşleştirme değişince yeniden doğrulama gerektiğini denemek üzere **069** araması yapın. Önceki denemeler başlangıç verilerinizi değiştirdiyse **Deneme verilerini sıfırla** ile 100 siparişi ve 24 stok kartını geri yükleyebilirsiniz. 091–096 numaralı senaryolarda aynı tarayıcı profilinde aynı deneme adresini iki sekmede açın. **Deneme alanını kapat** ile Çalışma alanım’a dönülür ve bu tarayıcıdaki kısayol gizlenir. Alıştırmalar saklanır. Yeniden açmak için Ayarlar’ı kullanın.
 
 | İşlem | Deneme ve beklenen sonuç |
 | --- | --- |
@@ -36,3 +36,9 @@ Choose **Open practice workspace** and expand **Practice scenarios (100)** on Ov
 | İade kararları | LAB-RETURN ile kısmi iade açın. LAB-INSPECT ile yeniden satışa uygunluk kararını deneyin. LAB-RESTOCK için Stok hareketleri bölümünde iadenin stoğa işlendiğini doğrulayın. |
 | Dosya aktarımı | İçe / dışa aktar sayfasından örnek CSV veya XLSX dosyasını indirin. Trendyol ve Practice ile eşleştirmeyi doğrulayın. Bir yeni sipariş, bir değişiklik, bir yinelenen sipariş ve bir hatalı satır görünür. Güncellemeleri etkinleştirip aktarımı onaylayın. Tekrarda geçerli üç sipariş de yinelenmiş görünür. Diğer dosya türünü başlangıç verileriyle denemek için deneme alanını sıfırlayın. |
 | Arama, raporlar ve dil | Siparişleri pazaryeri, durum, hazırlık aşaması ve tarihe göre süzün. CSV/XLSX çıktısındaki siparişleri karşılaştırın. Analizler sayfasında dört para birimini, stok çıktısında 24 stok kartını kontrol edin. EN/TR seçimini değiştirip sayfayı yenileyin ve dil seçiminin korunduğunu doğrulayın. |
+
+## Discontinued items · Satıştan kaldırılan ürünler
+
+In Inventory, choose **Archive item** to hide a discontinued SKU from active stock and low-stock alerts. Its balance, order lines, returns and stock movements are preserved. Choose **Archived items → Restore item** to bring it back. The inventory export follows the selected view.
+
+Stok sayfasında **Ürünü arşivle** seçeneği ürünü aktif listeden ve düşük stok uyarılarından kaldırır. Stok bakiyesi, sipariş kalemleri, iadeler ve stok hareketleri saklanır. Geri almak için **Arşivlenen ürünler → Ürünü geri yükle** seçeneğini kullanın. Stok çıktısında seçili listedeki ürünler yer alır.

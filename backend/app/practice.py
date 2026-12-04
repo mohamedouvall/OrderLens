@@ -127,6 +127,8 @@ def install_practice_workspace(app):
                         seed(db,date.today())
                         db.flush()
                     conn.exec_driver_sql(f'PRAGMA application_id={APP_ID}')
+                else:
+                    core.upgrade_inventory(conn)
             ready=True
 
     @app.middleware('http')

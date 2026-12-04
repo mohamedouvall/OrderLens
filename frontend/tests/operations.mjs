@@ -246,7 +246,9 @@ try {
     assert.equal(added.status(), 201);
     const stock = page.locator("tbody tr").filter({ hasText: sku });
     answers.push("-2");
-    await stock.getByRole("button").click();
+    await stock
+      .getByRole("button", { name: tr ? "Stok düzelt" : "Adjust", exact: true })
+      .click();
     await stock.getByText("18", { exact: true }).first().waitFor();
     await nav(5);
     const shipped = (
@@ -265,11 +267,9 @@ try {
     ]);
     assert.equal(createdReturn.status(), 201);
     const returnId = (await createdReturn.json()).id;
-    const returnRow = page
-      .locator("tbody tr")
-      .filter({
-        has: page.locator("td:first-child", { hasText: "#" + returnId }),
-      });
+    const returnRow = page.locator("tbody tr").filter({
+      has: page.locator("td:first-child", { hasText: "#" + returnId }),
+    });
     for (const status of ["RECEIVED", "INSPECTED", "RESTOCKED", "CLOSED"]) {
       const [changed] = await Promise.all([
         page.waitForResponse(
@@ -323,10 +323,10 @@ try {
     );
     await page.close();
   }
-  for (const lang of ["en","tr"]) await checkPractice(browser,origin,lang);
+  for (const lang of ["en", "tr"]) await checkPractice(browser, origin, lang);
 } finally {
   await browser?.close();
-  if(server) await new Promise(resolve=>server.httpServer.close(resolve));
+  if (server) await new Promise((resolve) => server.httpServer.close(resolve));
   if (backend.exitCode === null) {
     backend.stdin.end();
     await exit;

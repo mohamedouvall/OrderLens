@@ -1,6 +1,11 @@
-export const practice =
+export const practiceClosedKey = "orderlens:practice-closed";
+export const practiceIsClosed = () =>
+  typeof localStorage !== "undefined" &&
+  localStorage.getItem(practiceClosedKey) === "1";
+export const practiceRequested =
   typeof window !== "undefined" &&
   new URLSearchParams(window.location.search).get("workspace") === "practice";
+export const practice = practiceRequested && !practiceIsClosed();
 export const apiRoot = practice ? "/api/practice/v1" : "/api/v1";
 export const updateKey = "orderlens:updated:" + apiRoot;
 
