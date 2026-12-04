@@ -42,7 +42,15 @@ code OrderLens
 
 On Windows, double-click **Start OrderLens.cmd** to install the project dependencies and open the dashboard. Leave the launcher window open while using OrderLens.
 
-Choose **Open practice workspace → Practice scenarios (100)** for 100 guided exercises in English and Turkish, arranged into ten topics. In Turkish, choose **Deneme alanını aç → Deneme senaryoları (100)**. Search by scenario number, order reference or task. Each guide opens the relevant practice order or screen and gives a result to check against the 100 fictional orders and 24 stock cards. See the [English and Turkish walkthrough](docs/user-guide.md).
+A new **My workspace** starts empty. Import your own orders here. To try OrderLens with sample data, choose **Open practice workspace → Practice scenarios (100)**. Search by scenario number, order reference or task. The exercises use 100 fictional orders and 24 stock cards in a separate workspace.
+
+| Task | English | Türkçe |
+| --- | --- | --- |
+| Open the guided scenarios | Open practice workspace → Practice scenarios (100) | Deneme alanını aç → Deneme senaryoları (100) |
+| Hide practice and keep your progress | Close practice workspace | Deneme alanını kapat |
+| Reopen practice in the same browser | Settings → Reopen practice workspace | Ayarlar → Deneme alanını yeniden aç |
+
+[English and Turkish walkthrough](docs/user-guide.md)
 
 Python 3.10+ and Node 20+ are required. From the repository root in PowerShell:
 
@@ -85,6 +93,8 @@ Reimports skip unchanged orders. Select “Update changed marketplace data” to
 ## Inventory lifecycle
 
 Create SKU stock, then use `POST /api/v1/orders/{id}/reserve` for a confirmed order. Reservation lowers available stock without changing on-hand. Shipment lowers on-hand and releases reservation. Cancelling an unshipped reserved order releases it. A partial return adds on-hand only after inspection and an explicit resalable restock. Ledger references make each event idempotent. See [inventory lifecycle](docs/inventory-lifecycle.md).
+
+For a discontinued SKU, choose **Inventory → Archive item** (**Stok → Ürünü arşivle**). Archiving removes the item from active stock and low-stock alerts while preserving its balance and history. To sell it again, choose **Archived items → Restore item** (**Arşivlenen ürünler → Ürünü geri yükle**).
 
 ## Tests
 
